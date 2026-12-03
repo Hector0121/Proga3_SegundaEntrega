@@ -26,13 +26,37 @@ public class BinaryRepository implements IRepository {
     @Override
     public void eliminarCultivo(Cultivo cultivo) throws RepositoryException {
         // Implementación de eliminar un cultivo
-        //Hay q comprobar que elcultivo q nos pasan este en al AryyList
+        //Hay q comprobar que el cultivo q nos pasan este en al AryyList
+        boolean comprobar= cult.equals(cultivo);
+        if(!comprobar){
+            throw new RepositoryException("El cultivo no existe el cultivo(no se puede eliminar)");
+        }else{
+            cult.remove(cultivo);
+        }
+
         
     }
 
     @Override
     public void modificarCultivo(Cultivo cultivo) throws RepositoryException {
-        // Implementación de modificar un cultivo
+        //modificar un cultivo
+        //Vnao a recorrer al arry listapara pillar la poscion del elemnto a modificar
+        //Si no lo encontramos  devolveremos un mensje y si si lo encontramos lo modificamos
+
+        int pos=-1;
+        int tam=cult.size();
+
+        for(int i=0;i<tam;i++){
+            if(cult.get(i).equals(cultivo)){
+                pos=i;
+                break;
+            }
+        }
+        if(pos==-1){
+            throw new RepositoryException("El cultivo no existe(no se puede modificar)");
+        }else{
+            cult.set(pos, cultivo);
+        }
     }
 
     @Override
