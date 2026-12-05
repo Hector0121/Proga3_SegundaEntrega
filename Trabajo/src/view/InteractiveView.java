@@ -36,9 +36,9 @@ public class InteractiveView  extends BaseView{
         } while(opcion!=0);
     }
 
-    //Menu de mostrar detaslles del cult
+    // mostrar detaslles del cult
 
-    public void mostrarDetalle(Cultivo c){
+    public void imprimirDetallesDCult(Cultivo c){
         System.out.println("|----DETALLES DEL CULTIVO----");
         System.out.println("Especie:"+c.getEspecie());
         System.out.println("Familia:"+c.getFamilia());
@@ -149,6 +149,11 @@ public class InteractiveView  extends BaseView{
             nombreFamilia=nombreFamilia.toUpperCase();
         }while(true);
     }
+
+
+
+
+    
 
 
 }
