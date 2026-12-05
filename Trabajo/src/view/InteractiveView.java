@@ -2,6 +2,8 @@ package view;
 
 import java.util.Scanner;
 
+import model.Familia;
+
 import java.time.LocalDate;
 
 
@@ -11,7 +13,24 @@ public class InteractiveView  extends BaseView{
 
     @Override 
     public void iniciar(){
+        int opcion;
+        do{
+            System.out.println("|----GERMINA----|");
+            System.out.println("1).Nuevo Cultivo");
+            System.out.println("2).Salir");
+            opcion= redInt("Ingrese una opcion: ");
+            switch(opcion){
+                case 1:
+                    nuevoCultivo();
+                    break;
+                case 2:
+                    System.out.println("Saliendo del programa...");
+                    break;
+                default:
+                    System.out.println("Opcion invalida. Intente nuevamente.");
+                    break;  
 
+        }while(opcion!=2);
     }
 
     @Override 
@@ -57,6 +76,46 @@ public class InteractiveView  extends BaseView{
                 System.out.println("Error: Por favor ingrese una fecha válida en formato YYYY-MM-DD.");
             }
         }
+    }
+
+    //Metodos de nuevoCultivo y failia
+
+    private void nuevoCultivo(){
+        String especie= redaText("Ingrese el nombre de la especie: ");
+    //Aqui va la familia
+        Familia nombreFamilia=leerFamilia();
+        String bancal= redaText("Ingrese el nombre del bancal: ");
+        LocalDate fechaSiembra= redDate("Ingrese la fecha de siembra (YYYY-MM-DD): ");
+        int diasHastaCosecha= redInt("Ingrese los días hasta la cosecha: ");
+        int riegoCadaDias= redInt("Ingrese cada cuantos días se debe regar: ");
+
+        try{
+            controller.agregarCultivo(especie,nombreFamilia,bancal,fechaSiembra,diasHastaCosecha,riegoCadaDias);
+            ShowMessage("Cultivo agregado exitosamente.");
+        }catch(Exception e){
+            ShowErrorMessage(e.getMessage());
+        }
+    }
+
+    private Familia leerFamilia(){
+        Familia[] familias=Familia.values();
+        int total=familias.length;
+        showMessage("Familias que possemos:");
+        for(int i=0;i<total;i++){
+            showMessage((i+1)+")."+familias[i]);
+        }
+
+        String nombreFamilia=redaText("Ingrese el nombre de la familia: ");
+        nombreFamilia=nombreFamilia.toUpperCase();
+        do{
+            for(int i=0;i<total;i++){
+                if(nombreFamilia.equals(familias[i].name())){
+                    return familias[i];
+                }
+            }
+            nombreFamilia=redaText("Familia no valida. Ingrese nuevamente: ");
+            nombreFamilia=nombreFamilia.toUpperCase();
+        }while(true);
     }
 
 
