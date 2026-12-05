@@ -66,37 +66,66 @@ public class Model {
     public Cultivo agregarCultivo(String especie, Familia familia,String bancal,LocalDate fechaSiembra,int diasHastaCosecha,int riegoCadaDias)throws RepositoryException,HuertoException{
         // Validacion de los paramentros
         boolean controlador=true;
-        if(controlador =comprobarEspecie(especie)==false){
+        if((controlador =comprobarEspecie(especie))==false){
             throw new HuertoException("El nombre de la especie no es valido");
         }else{
             especie.trim();
         }
         controlador=true;
-        if(controlador =combrobarFamily(familia)==false){
+        if((controlador =combrobarFamily(familia))==false){
             throw new HuertoException("La familia no es valida");
         }
         controlador=true;
-        if(controlador =combrobarBacal(bancal)==false){
+        if((controlador =combrobarBacal(bancal) )==false){
             throw new HuertoException("El nombre del bacal no es valido");
         }else{
             //Normalizo el bancal
             bancal = bancal.toUpperCase();
         }
         controlador=true;
-        if(controlador =combrobarFechaSiembra(fechaSiembra)==false){
+        if((controlador =combrobarFechaSiembra(fechaSiembra))==false){
             throw new HuertoException("La fecha de siembra no es valida");
         }
         controlador=true;
-        if(controlador =combrobardiasCosecha(diasHastaCosecha)==false){
+        if((controlador =combrobardiasCosecha(diasHastaCosecha))==false){
             throw new HuertoException("El numero de dias hasta la cosecha no es valido");
         }
         controlador=true;
-        if(controlador =combrobaRiego(riegoCadaDias,diasHastaCosecha)==false){
+        if((controlador =combrobaRiego(riegoCadaDias,diasHastaCosecha))==false){
             throw new HuertoException("La frecuencia de riego no es valida");
         }
 
         //Creamos el cultivo on el contructor
         Cultivo cultivo= new Cultivo(especie,familia,bancal,fechaSiembra,diasHastaCosecha,riegoCadaDias);
+        
+        //Generamos las tareas de ese cultivo
+        generarTarea(cultivo);
 
+        //Guardamos el cultivo
+        repository.agregarCultivo(cultivo);
+        //Devolvemos el cultivo como pide el metodo
+        return cultivo;
+
+    }
+    private void generarTarea(Cultivo cultivo){
+        //Vamos a agregar las tareas del cultio q nos han pasado
+        //Para ello necesitaremos:
+        LocalDate fechaSiembra = cultivo.getFechaSiembra();
+        int dias = cultivo.getDiasHastaCosecha();
+        String especie = cultivo.getEspecie();
+
+        //Simbra
+        cultivo.getTareas().add(new Tarea (TipoTarea.SIEMBRA,fechaSiembra,"Siembra d la especie" +especie,true));
+
+        //Riego
+        cultivo.getTareas().add(new Tarea(TipoTarea.REIGO,fechaSiembra.plusDays(dias),"Riego de la especie" +especie,true));
+
+        //Abonao
+        // Se abona cada mitad de ciclo
+
+        cultivo.getTareas().add(new Tarea(TipoTarea.ABONADO,fechaSiembra.plusDays(dias/2),"Abonado de la especie" +especie,true));
+
+        //Cosecha
+        cultivo.getTareas().add(new Tarea(TipoTarea.COSECHA,fechaSiembra.plusDays(dias),"Cosecha de la especie" +especie,true));
     }
 }
