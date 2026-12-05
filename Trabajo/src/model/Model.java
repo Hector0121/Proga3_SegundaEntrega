@@ -151,13 +151,13 @@ public class Model {
         cultivo.getTareas().add(new Tarea(TipoTarea.SIEMBRA, fechaSiembra,
                 "Siembra de la especie " + especie, true));
 
-        // Riego: cada 'riego' días, sin incluir el día de siembra ni el de cosecha
+        // Riego
         for (int dia = riego; dia < dias; dia += riego) {
             cultivo.getTareas().add(new Tarea(TipoTarea.RIEGO, fechaSiembra.plusDays(dia),
                     "Riego de la especie " + especie, true));
         }
 
-        // Abonado: a mitad del ciclo
+        // Abonado a mitad del ciclo
         cultivo.getTareas().add(new Tarea(TipoTarea.ABONADO, fechaSiembra.plusDays(dias / 2),
                 "Abonado de la especie " + especie, true));
 

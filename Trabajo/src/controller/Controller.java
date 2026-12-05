@@ -37,5 +37,20 @@ public class Controller {
         return model.getTareasOrd(c);
     }
 
+    //Cud cultivos
+
+    public ArrayList<Cultivo> geCultivosxFecha()throws RepositoryException{
+        return model.getCultivosPorFecha();
+    }
+    public ArrayList<Cultivo> getBancales()throws RepositoryException{
+        return model.getBancales();
+    }
+    public ArrayList<Cultivo> getCultXBancal(String Bancal)throws RepositoryException{
+        return model.getCultivosPorBancal(Bancal);
+
+    }
+    public void eliminarCult(Cultivo c) throws RepositoryException{
+        model.eliminarCultivo(c);
+    }
     
 }

@@ -19,11 +19,19 @@ public class InteractiveView  extends BaseView{
         do{
             System.out.println("|----GERMINA----|");
             System.out.println("1).Nuevo Cultivo");
+            System.out.println("2.)Listar todos los cutivos");
+            System.out.println("3.)Lstar cultvos por bancal");
             System.out.println("0).Salir");
             opcion= redInt("Ingrese una opcion: ");
             switch(opcion){
                 case 1:
                     nuevoCultivo();
+                    break;
+                case 2:
+                    listarTodosCultivos();
+                    break;
+                case 3:
+                    listarxBancal();
                     break;
                 case 0:
                     finalizar();
@@ -151,7 +159,76 @@ public class InteractiveView  extends BaseView{
     }
 
 
+    //CURD d cultivos
 
+    private void listarTodosCultivos(){
+        try {
+            ArrayList<Cultivo> list= controller.geCultivosxFecha();
+            if(list.isEmpty()){
+                showErrorMessage("NO hay cultivos q mostrar");
+                return ;
+            }
+            for(int i=0;i<list.size();i++){
+                Cultivo c=list.get(i);
+                 System.out.println((i + 1) + ". " + c.getEspecie() + " | bancal " + c.getBancal()
+                    + " | siembra " + c.getFechaSiembra()
+                    + " | cosecha prevista " + c.getDiasHastaCosecha());
+            }
+                int opc=redInt("Introduce el cultivo para ver detalles (0 para salir)");
+
+            while(opc <0 ||  opc > list.size()){
+                showErrorMessage("Error opcion no valida");
+                opc=redInt("Introduce el cultivo de nuevo:");
+            }
+
+            if(opc !=0){
+                imprimirDetallesDCult(list.get(opc-1));
+            }
+        } catch (Exception e) {
+            showErrorMessage(e.getMessage());
+        }
+
+    }
+
+    //Listar por bancal:
+    private void listarPorBancal() {
+    try {
+        // 1. Elegir el bancal
+        ArrayList<String> bancales = controller.getBancales();
+        if (bancales.isEmpty()) {
+            showMessage("No hay cultivos todavía.");
+            return;
+        }
+        System.out.println("Bancales existentes:");
+        for (int i = 0; i < bancales.size(); i++) {
+            System.out.println((i + 1) + ". " + bancales.get(i));
+        }
+        int opBancal = redInt("Elige bancal: ");
+        while (opBancal < 1 || opBancal > bancales.size()) {
+            showErrorMessage("Elige un número entre 1 y " + bancales.size() + ".");
+            opBancal = redInt("Elige bancal: ");
+        }
+
+        // 2. Listar los cultivos de ese bancal y elegir uno
+        ArrayList<Cultivo> lista = controller.getCultXBancal((bancales.get(opBancal - 1)));
+        for (int i = 0; i < lista.size(); i++) {
+            Cultivo c = lista.get(i);
+            System.out.println((i + 1) + ". " + c.getEspecie() + " | bancal " + c.getBancal()
+                    + " | siembra " + c.getFechaSiembra()
+                    + " | cosecha prevista " + c.getRiegoCadaDias());
+        }
+        int opcion = redInt("Elige un cultivo para ver su detalle (0 para volver): ");
+        while (opcion < 0 || opcion > lista.size()) {
+            showErrorMessage("Elige un número entre 0 y " + lista.size() + ".");
+            opcion = redInt("Elige un cultivo para ver su detalle (0 para volver): ");
+        }
+        if (opcion != 0) {
+            imprimirDetallesDCult((lista.get(opcion - 1)));
+        }
+    } catch (RepositoryException e) {
+        showErrorMessage(e.getMessage());
+    }
+}
 
     
 
