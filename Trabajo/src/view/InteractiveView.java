@@ -1,50 +1,82 @@
 package view;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
-import model.Familia;
+import model.*;
+
 
 import java.time.LocalDate;
 
 
-public  abstract class InteractiveView  extends BaseView{
+public class InteractiveView  extends BaseView{
 
     Scanner sc= new Scanner(System.in);
-
+    //Menus
     @Override 
     public void iniciar(){
         int opcion;
         do{
             System.out.println("|----GERMINA----|");
             System.out.println("1).Nuevo Cultivo");
-            System.out.println("2).Salir");
+            System.out.println("0).Salir");
             opcion= redInt("Ingrese una opcion: ");
             switch(opcion){
                 case 1:
                     nuevoCultivo();
                     break;
-                case 2:
-                    System.out.println("Saliendo del programa...");
+                case 0:
+                    finalizar();
                     break;
                 default:
                     System.out.println("Opcion invalida. Intente nuevamente.");
-                    break;  
+                    break; 
+            } 
 
-        }while(opcion!=2);
+        } while(opcion!=0);
+    }
+
+    //Menu de mostrar detaslles del cult
+
+    public void mostrarDetalle(Cultivo c){
+        System.out.println("|----DETALLES DEL CULTIVO----");
+        System.out.println("Especie:"+c.getEspecie());
+        System.out.println("Familia:"+c.getFamilia());
+         System.out.println("Bancal: " + c.getBancal());
+        System.out.println("Fecha de siembra: " + c.getFechaSiembra());
+        System.out.println("Cosecha prevista: " + c.getDiasHastaCosecha());
+        System.out.println("Riego cada " + c.getRiegoCadaDias() + " días");
+        System.out.println("Estado: " + (c.isCosechado() ? "cosechado" : "en cultivo"));
+        System.out.println("|TAREAS:");
+        LocalDate hoy=controller.diaHoy();
+
+        ArrayList<Tarea>tareas =controller.getTareaOrdFech(c);
+
+        int tam=tareas.size();
+
+        for(int i=0;i<tam;i++){
+            Tarea t= tareas.get(i);
+            String marca =t.isComplatada() ? "COMPLETED":(t.isAtrasada(hoy) ? "ATRASADA" : "PENDIENTE");
+            String origen=t.isGenerada() ? "":"(MANUAL)";
+
+            System.out.println(i+1+"-"+ marca + " "+ t.getFecha() + " " + t.getTipoTarea() + " " + t.getDescripcion() + "-" + origen);
+
+        }
+        
     }
 
     @Override 
-    public void ShowErrorMessage(String mensaje){
+    public void showErrorMessage(String mensaje){
         System.out.println(mensaje);
     }
     
     @Override 
-    public void ShowMessage(String mensaje){
+    public void showMessage(String mensaje){
         System.out.println(mensaje);
     }
     @Override 
     public void finalizar(){
-
+        System.out.println("Finalizando la aplicacion...");
     }
     //Metodos de lectura por teclado
 
@@ -91,9 +123,9 @@ public  abstract class InteractiveView  extends BaseView{
 
         try{
             controller.agregarCultivo(especie,nombreFamilia,bancal,fechaSiembra,diasHastaCosecha,riegoCadaDias);
-            ShowMessage("Cultivo agregado exitosamente.");
+            showMessage("Cultivo agregado exitosamente.");
         }catch(Exception e){
-            ShowErrorMessage(e.getMessage());
+            showErrorMessage(e.getMessage());
         }
     }
 

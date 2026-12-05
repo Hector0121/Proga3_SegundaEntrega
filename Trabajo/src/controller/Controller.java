@@ -3,6 +3,7 @@ package controller;
 import model.*;
 import java.time.LocalDate;
 import view.BaseView;
+import java.util.ArrayList;
 
 
 public class Controller {
@@ -26,4 +27,15 @@ public class Controller {
     public void finalizar(){
         view.finalizar();
     }
+
+    //Metodos prar ordenar
+    public LocalDate diaHoy(){
+        return model.hoy();
+    }
+
+    public ArrayList<Tarea> getTareaOrdFech(Cultivo c){
+        return model.getTareasOrd(c);
+    }
+
+    
 }

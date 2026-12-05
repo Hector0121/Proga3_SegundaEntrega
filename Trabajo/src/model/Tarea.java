@@ -91,6 +91,9 @@ public class Tarea implements Serializable {
         this.generada = generada;
     }   
 
+    public boolean isAtrasada(LocalDate hoy){
+        return !complatada && fecha.isBefore(hoy);
+    }
   
 
 

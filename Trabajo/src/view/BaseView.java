@@ -12,6 +12,9 @@ public abstract class  BaseView {
     public abstract void showErrorMessage(String mensaje);
     public abstract void showMessage(String mensaje);
 
+   
+
+
 
     
 }
