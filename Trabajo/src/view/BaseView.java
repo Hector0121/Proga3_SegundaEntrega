@@ -1,5 +1,15 @@
 package view;
+import controller.Controller;
+public abstract class  BaseView {
 
-public class BaseView {
+    protected Controller controller;
+    public void setControlador(Controller c){
+        this.controller=c;
+    }
+
+    public abstract void iniciar();
+    public abstract void finalizar();
+    public abstract void showErrorMessage(String prom1);
+    public abstract void showMessage(String prom1);
     
 }
