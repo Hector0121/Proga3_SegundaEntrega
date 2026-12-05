@@ -7,7 +7,7 @@ import model.Familia;
 import java.time.LocalDate;
 
 
-public class InteractiveView  extends BaseView{
+public  abstract class InteractiveView  extends BaseView{
 
     Scanner sc= new Scanner(System.in);
 
