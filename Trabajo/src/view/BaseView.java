@@ -9,7 +9,7 @@ public abstract class  BaseView {
 
     public abstract void iniciar();
     public abstract void finalizar();
-    public abstract void showErrorMessage(String prom1);
-    public abstract void showMessage(String prom1);
+    public abstract void showErrorMessage(String mensaje);
+    public abstract void showMessage(String mensaje);
     
 }
