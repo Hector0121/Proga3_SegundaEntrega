@@ -1,5 +1,6 @@
 package model;
 
-public class TipoTarea {
+public enum TipoTarea {
+    SIEMBRA,REIGO,ABONADO,TRATAMIENTO,COSECHA,OTRA
     
 }
