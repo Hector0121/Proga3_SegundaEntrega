@@ -1,5 +1,7 @@
 package model;
 
-public class Familia {
+public enum Familia {
+    SOLACEAS,CUCUBITECEAS,LEGUMINOSAS,BRASCACEAS,ALIACEAS,
+    APIACEAS,ATERACEAS,AMARANTACEAS,OTRAS
     
 }
