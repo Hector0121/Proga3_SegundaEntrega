@@ -165,6 +165,8 @@ public class Model {
         c.setDiasHastaCosecha(diasHastaCoasech);
         c.setRiegoCadaDias(reigoCadaDia);
 
+        regenerarTareas(c);
+
         repository.modificarCultivo(c);
         if(guardarOp){
             repository.guardar();
@@ -276,6 +278,61 @@ public class Model {
         if (!cultivo.getTareas().contains(tarea)) {
             throw new HuertoException("La tarea no pertenece a este cultivo");
         }
+    }
+    private void regenerarTareas(Cultivo cultivo) {
+        LocalDate siembra = cultivo.getFechaSiembra();
+        int dias = cultivo.getDiasHastaCosecha();
+        int riego = cultivo.getRiegoCadaDias();
+        String especie = cultivo.getEspecie();
+
+        // 1. Borrar las generadas que siguen pendientes
+        cultivo.getTareas().removeIf(t -> t.isGenerada() && !t.isCompletada());
+
+        // 2. Siembra
+        if (!hayGeneradaCompletada(cultivo, TipoTarea.SIEMBRA)) {
+            cultivo.getTareas().add(new Tarea(TipoTarea.SIEMBRA, siembra,
+                    "Siembra de la especie " + especie, true));
+        }
+
+        // 3. Riegos (sin incluir el día de siembra ni el de cosecha)
+        for (int dia = riego; dia < dias; dia += riego) {
+            LocalDate fecha = siembra.plusDays(dia);
+            if (!hayRiegoCompletadoEn(cultivo, fecha)) {
+                cultivo.getTareas().add(new Tarea(TipoTarea.RIEGO, fecha,
+                        "Riego de la especie " + especie, true));
+            }
+        }
+
+        // 4. Abonado
+        if (!hayGeneradaCompletada(cultivo, TipoTarea.ABONADO)) {
+            cultivo.getTareas().add(new Tarea(TipoTarea.ABONADO, siembra.plusDays(dias / 2),
+                    "Abonado de la especie " + especie, true));
+        }
+
+        // 5. Cosecha
+        if (!hayGeneradaCompletada(cultivo, TipoTarea.COSECHA)) {
+            cultivo.getTareas().add(new Tarea(TipoTarea.COSECHA, siembra.plusDays(dias),
+                    "Cosecha de la especie " + especie, true));
+        }
+    }
+
+    private boolean hayGeneradaCompletada(Cultivo cultivo, TipoTarea tipo) {
+        for (Tarea t : cultivo.getTareas()) {
+            if (t.getTipo() == tipo && t.isGenerada() && t.isCompletada()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean hayRiegoCompletadoEn(Cultivo cultivo, LocalDate fecha) {
+        for (Tarea t : cultivo.getTareas()) {
+            if (t.getTipo() == TipoTarea.RIEGO && t.isCompletada()
+                    && t.getFecha().equals(fecha)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     //Para la vista
