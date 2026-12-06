@@ -2,7 +2,7 @@ package view;
 
 import java.util.ArrayList;
 import java.util.Scanner;
-
+import java.util.*;
 import model.*;
 
 
@@ -228,9 +228,160 @@ public class InteractiveView  extends BaseView{
     } catch (RepositoryException e) {
         showErrorMessage(e.getMessage());
     }
+    }
+    //Menu para  la gestion del crud de listas
+
+    private void menuTareas(Cultivo c) {
+        int opcion;
+        do {
+            imprimirDetallesDCult(c);
+            System.out.println("\n1. Modificar cultivo");
+            System.out.println("2. Añadir tarea manual");
+            System.out.println("3. Gestionar una tarea");
+            System.out.println("4. Eliminar cultivo");
+            System.out.println("0. Volver");
+            opcion = redInt("Opción: ");
+            switch (opcion) {
+                case 1:
+                    showMessage("Pendiente de implementar.");
+                    break;
+                case 2:
+                    agregarTareaManual(c);
+                    break;
+                case 3:
+                    gestionarTarea(c);
+                    break;
+                case 4:
+                    if (eliminarCultivo(c)) {
+                        opcion = 0;      // el cultivo ya no existe: salir del detalle
+                    }
+                    break;
+                case 0:
+                    break;
+                default:
+                    showErrorMessage("Opción no válida.");
+                    break;
+            }
+        } while (opcion != 0);
+    }
+
+
+    //Funciones de apoyo al crud
+    private boolean confirmar(String pregunta) {
+        while (true) {
+            String r = redaText(pregunta + " (s/n): ").toLowerCase();
+            if (r.equals("s")) {
+                return true;
+            }
+            if (r.equals("n")) {
+                return false;
+            }
+            showErrorMessage("Responde s o n.");
+        }
+    }
+
+    private TipoTarea leerTipoTarea() {
+        TipoTarea[] tipos = TipoTarea.values();
+        for (int i = 0; i < tipos.length; i++) {
+            System.out.println((i + 1) + ". " + tipos[i]);
+        }
+        int opcion = redInt("Elige el tipo de tarea: ");
+        while (opcion < 1 || opcion > tipos.length) {
+            showErrorMessage("Elige un número entre 1 y " + tipos.length + ".");
+            opcion = redInt("Elige el tipo de tarea: ");
+        }
+        return tipos[opcion - 1];
+    }
+
+
+    private Tarea elegirTarea(Cultivo c) {
+        ArrayList<Tarea> tareas = controller.getTareaOrdFech(c);
+            if (tareas.isEmpty()) {
+            showMessage("Este cultivo no tiene tareas.");
+            return null;
+        }
+        int n = redInt("Número de la tarea (0 para cancelar): ");
+        while (n < 0 || n > tareas.size()) {
+            showErrorMessage("Elige un número entre 0 y " + tareas.size() + ".");
+            n = redInt("Número de la tarea (0 para cancelar): ");
+        }
+        if (n == 0) {
+            return null;
+        }
+        return tareas.get(n - 1);
+    }
+
+
+    //Crud
+    private void agregarTareaManual(Cultivo c) {
+        try {
+            TipoTarea tipo = leerTipoTarea();
+            LocalDate fecha = redDate("Fecha de la tarea (AAAA-MM-DD): ");
+            String descripcion = redaText("Descripción: ");
+            controller.agregaTareaManual(c, tipo, fecha, descripcion)
+            showMessage("Tarea añadida.");
+        } catch (HuertoException | RepositoryException e) {
+            showErrorMessage(e.getMessage());
+        }
+    }
+
+    private void gestionarTarea(Cultivo c) {
+        Tarea t = elegirTarea(c);
+        if (t == null) {
+            return;
+        }
+        System.out.println("1. Marcar completada/pendiente");
+        System.out.println("2. Modificar");
+        System.out.println("3. Eliminar");
+        System.out.println("0. Cancelar");
+        int opcion = redInt("Opción: ");
+        try {
+            switch (opcion) {
+                case 1:
+                    controller.cambiarEstadoTarea(c, t, !t.isCompletada());
+                    mostrarMensaje(t.isCompletada() ? "Tarea completada." : "Tarea pendiente.");
+                    break;
+                case 2:
+                    TipoTarea tipo = leerTipoTarea();
+                    LocalDate fecha = redDate("Nueva fecha (AAAA-MM-DD): ");
+                    String descripcion = redaText("Nueva descripción: ");
+                    controller.modificarTarea(c, t, tipo, fecha, descripcion);
+                    showMessage("Tarea modificada.");
+                    break;
+                case 3:
+                    if (confirmar("¿Eliminar esta tarea?")) {
+                        controller.eliminarTarea(c, t);
+                        showMessage("Tarea eliminada.");
+                    }
+                    break;
+                case 0:
+                    break;
+                default:
+                    showErrorMessage("Opción no válida.");
+                    break;
+            }
+        } catch (HuertoException | RepositoryException e) {
+        showErrorMessage(e.getMessage());
+        }
+    }
+
+    // Devuelve true si el cultivo se ha eliminado
+    private boolean eliminarCultivo(Cultivo c) {
+        if (!confirmar("¿Eliminar el cultivo y todas sus tareas?")) {
+            return false;
+        }
+        try {
+            controller.eliminarCult(c);;
+            showMessage("Cultivo eliminado.");
+            return true;
+        } catch (RepositoryException e) {
+            showErrorMessage(e.getMessage());
+            return false;
+        }
+    }
 }
 
     
 
 
-}
+
