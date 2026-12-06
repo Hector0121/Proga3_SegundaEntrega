@@ -448,6 +448,7 @@ public  abstract class InteractiveView extends BaseView {
     }
 
     //MEnu de agenda
+    //Mostaramos las tareas q hay , y pedimos un numero para  cambiar la tarea si esta hecha o no
     private void mostrarAgenda(){
         try{
             while (true) {
