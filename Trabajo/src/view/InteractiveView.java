@@ -12,6 +12,7 @@ import model.Familia;
 import model.HuertoException;
 import model.RepositoryException;
 import model.Tarea;
+import model.TareaCultivo;
 import model.TipoTarea;
 
 /** Vista interactiva por consola. Solo hace E/S: la lógica de negocio es del modelo. */
@@ -33,7 +34,7 @@ public  abstract class InteractiveView extends BaseView {
                         menuCultivos();
                         break;
                     case 2 : 
-                        pendiente("Agenda");
+                        mostrarAgenda();
                         break;
                     case 3 : 
                         pendiente("Calendario");
@@ -444,5 +445,36 @@ public  abstract class InteractiveView extends BaseView {
             System.out.println(c.getEspecie()+"(siembra" + c.getFechaCosecha() + ")");
         }
         return confirmar("Desea continua?");
+    }
+
+    //MEnu de agenda
+    private void mostrarAgenda(){
+        try{
+            while (true) {
+                ArrayList<TareaCultivo> agenda= controller.getAgenda();
+                if(agenda.isEmpty()){
+                    showErrorMessage("NO hay tareas pendientes en los prox 7 dias");
+                    return;
+                }
+                LocalDate hoy= controller.hoy();
+                System.out.println("|---AGENDA---|");
+                for(int i=0;i<agenda.size();i++){
+                    Tarea t=agenda.get(i).getTarea();
+                    Cultivo c=agenda.get(i).getCultivo();
+                    String estado= t.isAtrasada(hoy)? "ATRASADA": "PENDIENTE";
+                    System.out.println((i+1)+estado+t.getFecha()+t.getTipo()+c.getEspecie()+ "Bancal:"+c.getBancal() + "-"+t.getDescripcion());
+                }
+                int num=leerEntero("Num  d l tarea ha marcar como completada (0 sino quieres marcar inguna)");
+                if(num==0){
+                    return;
+                }
+                TareaCultivo elegida= agenda.get(num-1);
+                controller.cambiarEstadoTarea(elegida.getCultivo(), elegida.getTarea(),true);
+                showMessage("Tarea Completada con exito");
+                }
+
+        }catch(HuertoException | RepositoryException e){
+            showErrorMessage(e.getMessage());
+        }
     }
 }

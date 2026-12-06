@@ -316,4 +316,41 @@ public class Model {
         }
         return conflict;
     }
+
+    //Agenda
+    // Como fucnionara este metodo,  pillaremos TODAS  las atareas en un rago detiempo d 0-7 dias
+    //Despes eliminaremos d elaslista dnd estan tods las tareas las que estan completadas
+    //or ultimo añadiremos las treas atraada
+    public ArrayList<TareaCultivos> getAgeda()throws RepositoryException{
+        LocalDate hoy= hoy();
+        LocalDate limite= hoy.plusDays(7);
+        ArrayList<TareaCultivos> agenda= new ArrayList<>();
+
+        // Añadimos todas las tareas en ese rango
+        for(Cultivo c: repositorio.getTodosCultivos()){
+            for(Tarea t: c.getTareas()){
+                if(!t.getFecha().isBefore(hoy) && !t.getFecha().isAfter(limite)){
+                    agenda.add(new TareaCultivos(c,t));
+                }
+            }
+        }
+
+        //Eliminamos las tareas completadas
+
+        agenda.removeIf(tc-> tc.getTarea().isCompletada());
+
+        //Añadimos las tareas q estan atrasadas
+        for(Cultivo c: repositorio.getTodosCultivos()){
+            for(Tarea t: c.getTareas()){
+                if(t.isAtrasada(hoy)){
+                    agenda.add(new TareaCultivo(c,t));
+                }
+            }
+        }
+        //Ordenamso para q slagan las primeras las atrasadas
+
+        agenda.sort((a,b)->a.getTarea().getFecha().compareTo(b.getTarea().getFecha()));
+
+        return agenda;
+    }
 }
