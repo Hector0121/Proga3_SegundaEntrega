@@ -2,6 +2,7 @@ package controller;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 import model.Cultivo;
 import model.Familia;
@@ -106,4 +107,9 @@ public class Controller {
     public LocalDate hoy() {
         return modelo.hoy();
     }
+    //Rotacion de cultivos
+    public List<Cultivo> getConflictRotacion(String bancal, Familia familia, LocalDate fechaSiembra, Cultivo excluir) throws RepositoryException{
+        return modelo.getConflictosRotate(bancal, familia, fechaSiembra, excluir);
+    }
+
 }

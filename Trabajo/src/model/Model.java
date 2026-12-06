@@ -3,6 +3,8 @@ package model;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
+
 
 
 public class Model {
@@ -276,5 +278,42 @@ public class Model {
         ArrayList<Tarea> tareas = new ArrayList<>(cultivo.getTareas());
         tareas.sort((a, b) -> a.getFecha().compareTo(b.getFecha()));
         return tareas;
+    }
+
+    //Rotacion
+
+    public List<Cultivo> getConflictosRotate(String bancal, Familia family, LocalDate fechaSiembra, Cultivo excluir) throws RepositoryException{
+        List<Cultivo> conflict = new ArrayList<>();
+        //  Validar parametros
+        if(bancal ==null || family == null || fechaSiembra == null){
+            return conflict;
+        }
+        
+        // SI la familia es OTRA no hay rotacion
+        if(family==Familia.OTRAS){
+            return conflict;
+        }
+        //Nomrlaizamos el bancal
+
+        bancal=normalizarBancal(bancal);
+        // recooremoslos cultivos
+        for(Cultivo c: repositorio.getTodosLosCultivos()){
+
+            if(c.equals(excluir)){
+                continue;
+            }
+            if(!c.getBancal().equals(bancal)){
+                continue;
+            }
+            if(c.getFamilia() !=family){
+                continue;
+            }
+            boolean cercano=c.getFechaSiembra().isAfter(fechaSiembra.minusYears(3)) && c.getFechaSiembra().isBefore(fechaSiembra.plusYears(3));
+           if(cercano){
+                conflict.add(c);
+           }
+
+        }
+        return conflict;
     }
 }

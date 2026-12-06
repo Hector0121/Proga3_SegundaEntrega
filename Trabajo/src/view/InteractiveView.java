@@ -118,6 +118,11 @@ public  abstract class InteractiveView extends BaseView {
             Familia familia = leerFamilia();
             String bancal = leerBancal();
             LocalDate fechaSiembra = leerFecha("Fecha de siembra (AAAA-MM-DD): ");
+
+            if(!confirmarRotacion(bancal, familia, fechaSiembra, null)){
+                showMessage("Alta cancelada");
+                return;
+            }
             int dias = leerEntero("Días hasta la cosecha: ");
             int riego = leerEntero("Regar cada cuántos días: ");
 
@@ -426,5 +431,18 @@ public  abstract class InteractiveView extends BaseView {
             if (respuesta.equals("n")) return false;
             showErrorMessage("Responde 's' o 'n'.");
         }
+    }
+
+    //Rotacion de cultivos
+    private boolean confirmarRotacion(String bancal, Familia FAMILIA, LocalDate fechaSiembra,Cultivo excluir)throws RepositoryException{
+        List<Cultivo> conflictos= controller.getConflictRotacion(bancal, FAMILIA, fechaSiembra, excluir);
+        if(conflictos.isEmpty()){
+            return true;
+        }
+        showMessage("En la rotacion de este bancal hay cultivos de la misma familia, sembrados a menos de 3 años");
+        for(Cultivo c : conflictos){
+            System.out.println(c.getEspecie()+"(siembra" + c.getFechaCosecha() + ")");
+        }
+        return confirmar("Desea continua?");
     }
 }
