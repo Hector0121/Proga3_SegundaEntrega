@@ -166,6 +166,79 @@ public class Model {
                 "Cosecha de la especie " + especie, true));
     }
 
+    //Crud de tareas
+
+    public Tarea agregarTareaManual(Cultivo cultivo, TipoTarea tipo, LocalDate fecha,
+            String descripcion) throws HuertoException, RepositoryException {
+        if (tipo == null || fecha == null || descripcion == null || descripcion.trim().isEmpty()) {
+            throw new HuertoException("El tipo, la fecha y la descripción son obligatorios");
+        }
+        Tarea tarea = new Tarea(tipo, fecha, descripcion.trim(), false);   // false = manual
+        cultivo.getTareas().add(tarea);
+
+        repository.modificarCultivo(cultivo);
+        if (guardarOp) {
+            repository.guardar();
+        }
+        return tarea;
+    }
+
+    public void cambiarEstadoTarea(Cultivo cultivo, Tarea tarea, boolean completada)
+            throws HuertoException, RepositoryException {
+        comprobarPertenencia(cultivo, tarea);
+        tarea.setComplatada(completada);
+        if (tarea.getTipoTarea() == TipoTarea.COSECHA) {
+            cultivo.setCosechado(completada);       // regla de la p. 8 del PDF
+        }
+
+        repository.modificarCultivo(cultivo);
+        if (guardarOp) {
+            repository.guardar();
+        }
+    }
+
+    public void eliminarTarea(Cultivo cultivo, Tarea tarea)
+            throws HuertoException, RepositoryException {
+        comprobarPertenencia(cultivo, tarea);
+        cultivo.getTareas().remove(tarea);
+
+        repository.modificarCultivo(cultivo);
+        if (guardarOp) {
+            repository.guardar();
+        }
+    }
+
+    public void modificarTarea(Cultivo cultivo, Tarea tarea, TipoTarea tipo,
+            LocalDate fecha, String descripcion) throws HuertoException, RepositoryException {
+        comprobarPertenencia(cultivo, tarea);
+        if (tipo == null || fecha == null || descripcion == null || descripcion.trim().isEmpty()) {
+            throw new HuertoException("El tipo, la fecha y la descripción son obligatorios");
+        }
+        tarea.setTipoTarea(tipo);
+        tarea.setFecha(fecha);
+        tarea.setDescripcion(descripcion.trim());
+
+        // Por si se ha cambiado el tipo de una cosecha completada
+        boolean cosechado = false;
+        for (Tarea t : cultivo.getTareas()) {
+            if (t.getTipoTarea() == TipoTarea.COSECHA && t.isComplatada()) {
+                cosechado = true;
+            }
+        }
+        cultivo.setCosechado(cosechado);
+
+        repository.modificarCultivo(cultivo);
+        if (guardarOp) {
+            repository.guardar();
+        }
+    }
+
+    private void comprobarPertenencia(Cultivo cultivo, Tarea tarea) throws HuertoException {
+        if (!cultivo.getTareas().contains(tarea)) {
+            throw new HuertoException("La tarea no pertenece a este cultivo");
+        }
+    }
+
     //Para la vista
 
     public LocalDate hoy() {

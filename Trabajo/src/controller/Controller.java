@@ -42,6 +42,7 @@ public class Controller {
     public ArrayList<Cultivo> geCultivosxFecha()throws RepositoryException{
         return model.getCultivosPorFecha();
     }
+    //Error antado
     public ArrayList<Cultivo> getBancales()throws RepositoryException{
         return model.getBancales();
     }
@@ -52,5 +53,18 @@ public class Controller {
     public void eliminarCult(Cultivo c) throws RepositoryException{
         model.eliminarCultivo(c);
     }
-    
+
+    public Tarea agregaTareaManual(Cultivo c, TipoTarea tipo, LocalDate fecha, String descp) throws HuertoException, RepositoryException{
+        return model.agregarTareaManual(c, tipo, fecha, descp);
+    }
+    public void cambiarEstadoTarea(Cultivo c, Tarea T, boolean completed)throws HuertoException, RepositoryException{
+        model.cambiarEstadoTarea(c, T, completed);
+    }
+    public void eliminarTarea(Cultivo c , Tarea t) throws HuertoException, RuntimeException{
+        return model.eliminarTarea(c, t);
+
+    }
+    public void modificarTarea(Cultivo c, Tarea t, TipoTarea tipo, LocalDate fecha, String desc)throws HuertoException, RuntimeException{
+        return model.modificarTarea(c, t, tipo, fecha, desc);
+    }
 }
