@@ -1,4 +1,5 @@
 package model;
+import java.io.File;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
@@ -8,15 +9,67 @@ import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
-public class JSONBackupIO implements IBackupIO {
-    
+public  abstract class JSONBackupIO implements IBackupIO {
+    private final Gson gson = new GsonBuilder().setPrettyPrinting().registerTypeAdapter(LocalDate.class, new LocalDateAdapter().nullSafe()).create();
+
+    //Ruta del fichero
+    private Path ruta(String nombFich)throws BackupIOException{
+        //Controlamos lo parametros(el nombr dl ficero)
+        if(nombFich == null || nombFich.trim().isEmpty()){
+            throw new BackupIOException("No hay nombre para el fichero");
+        }
+        return  Paths.get(System.getProperty("user.home"),nombFich.trim());
+    }
+
+    @Override
+    public void exportarCultivos(ArrayList<Cultivo> cultivos, String nombFich)throws BackupIOException{
+        Path ruta= ruta(nombFich);
+        //Try-catch  obligatorio
+        try {
+            //Escribirmos
+            String json =gson.toJson(cultivos);
+            Files.write(ruta, json.getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            throw new BackupIOException("No s epuede abrir el fichero");
+        }
+    } 
+
+    @Override 
+    public ArrayList<Cultivo> importarCultivos(String nombFich) throws BackupIOException{
+
+        Path ruta=ruta(nombFich);
+        // Controlamos la ruta
+        if(!Files.exists(ruta)){
+            throw new BackupIOException("No exixte el fchero");
+        }
+        //TRY-CATCH
+        try {
+            //LECTURA y guardado
+            String cont =Files.readString(ruta,StandardCharsets.UTF_8);
+            Cultivo[] leidos=gson.fromJson(cont, Cultivo[].class);
+            if(leidos==null){
+                throw new BackupIOException("El fichero esta vacio");
+            }
+            return  new ArrayList<>(Arrays.asList(leidos));
+        } catch (IOException | JsonParseException e) {
+            throw new BackupIOException(("No se puedo leer el fichro"));
+        }
+    }
+
+    @Override 
+    public String getDescripcion(){
+        return "JSON";
+    }
+
 }
