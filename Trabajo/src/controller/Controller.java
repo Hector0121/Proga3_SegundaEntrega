@@ -1,73 +1,109 @@
 package controller;
 
-import model.*;
 import java.time.LocalDate;
-import view.BaseView;
 import java.util.ArrayList;
 
+import model.Cultivo;
+import model.Familia;
+import model.HuertoException;
+import model.Model;
+import model.RepositoryException;
+import model.Tarea;
+import model.TipoTarea;
+import view.BaseView;
 
 public class Controller {
-    private Model model;
-    private BaseView view;
+    private final Model modelo;
+    private final BaseView vista;
+
+    public Controller(Model modelo, BaseView vista) {
+        this.modelo = modelo;
+        this.vista = vista;
+    }
+
+   
+
     
-    //Contructor
-    public Controller (Model model, BaseView view){
-        this.model=model;
-        this.view=view;
+    public void iniciar() {
+        try {
+            int total = modelo.cargarDatos();
+            if (total > 0) {
+                vista.showMessage("Se han cargado " + total + " cultivo(s).");
+            } else {
+                vista.showMessage("No se han encontrado datos previos: parece la primera ejecución.");
+            }
+        } catch (RepositoryException e) {
+            vista.showErrorMessage("No se han podido cargar los datos: " + e.getMessage());
+        }
+        vista.iniciar();
     }
 
-    public Cultivo agregarCultivo(String especie, Familia familia, String bancal, LocalDate fechaSiembra, int diasHastaCosecha, int riegoCadaDias) throws HuertoException, RepositoryException{
-        return model.agregarCultivo(especie, familia, bancal, fechaSiembra, diasHastaCosecha, riegoCadaDias);
-
+    // guardamos el estado
+    public void finalizar() {
+        try {
+            modelo.guardarDatos();
+            vista.showMessage("Datos guardados correctamente.");
+        } catch (RepositoryException e) {
+            vista.showErrorMessage("No se han podido guardar los datos: " + e.getMessage());
+        }
+        vista.finalizar();
     }
 
-    public void iniciar(){
-        view.iniciar();
-    }
-    public void finalizar(){
-        view.finalizar();
+    // - Órdenes de la vista
+  
+
+    public Cultivo agregarCultivo(String especie, Familia familia, String bancal,
+            LocalDate fechaSiembra, int diasHastaCosecha, int riegoCadaDias)
+            throws HuertoException, RepositoryException {
+        return modelo.agregarCultivo(especie, familia, bancal, fechaSiembra, diasHastaCosecha, riegoCadaDias);
     }
 
-    //Metodos prar ordenar
-    public LocalDate diaHoy(){
-        return model.hoy();
+    public ArrayList<Cultivo> getCultivosPorFecha() throws RepositoryException {
+        return modelo.getCultivosPorFecha();
     }
 
-    public ArrayList<Tarea> getTareaOrdFech(Cultivo c){
-        return model.getTareasOrd(c);
+    public ArrayList<String> getBancales() throws RepositoryException {
+        return modelo.getBancales();
     }
 
-    //Cud cultivos
-
-    public ArrayList<Cultivo> geCultivosxFecha()throws RepositoryException{
-        return model.getCultivosPorFecha();
-    }
-    //Error antado
-    public ArrayList<Cultivo> getBancales()throws RepositoryException{
-        return model.getBancales();
-    }
-    public ArrayList<Cultivo> getCultXBancal(String Bancal)throws RepositoryException{
-        return model.getCultivosPorBancal(Bancal);
-
-    }
-    public void eliminarCult(Cultivo c) throws RepositoryException{
-        model.eliminarCultivo(c);
-    }
-    public void modificarCut(Cultivo c, String especie, Familia familia, String bancal,LocalDate fechSiemb, int diasHatCosech, int riegoCadaDi) throws HuertoException, RepositoryException{
-        return model.modificarCultivo(c, especie, familia, bancal, fechSiemb, diasHatCosech, riegoCadaDi);
+    public ArrayList<Cultivo> getCultivosPorBancal(String bancal) throws RepositoryException {
+        return modelo.getCultivosPorBancal(bancal);
     }
 
-    public Tarea agregaTareaManual(Cultivo c, TipoTarea tipo, LocalDate fecha, String descp) throws HuertoException, RepositoryException{
-        return model.agregarTareaManual(c, tipo, fecha, descp);
+    public void eliminarCultivo(Cultivo cultivo) throws RepositoryException {
+        modelo.eliminarCultivo(cultivo);
     }
-    public void cambiarEstadoTarea(Cultivo c, Tarea T, boolean completed)throws HuertoException, RepositoryException{
-        model.cambiarEstadoTarea(c, T, completed);
-    }
-    public void eliminarTarea(Cultivo c , Tarea t) throws HuertoException, RuntimeException{
-        return model.eliminarTarea(c, t);
 
+    public void modificarCultivo(Cultivo cultivo, String especie, Familia familia, String bancal,
+            LocalDate fechaSiembra, int diasHastaCosecha, int riegoCadaDias)
+            throws HuertoException, RepositoryException {
+        modelo.modificarCultivo(cultivo, especie, familia, bancal, fechaSiembra, diasHastaCosecha, riegoCadaDias);
     }
-    public void modificarTarea(Cultivo c, Tarea t, TipoTarea tipo, LocalDate fecha, String desc)throws HuertoException, RuntimeException{
-        return model.modificarTarea(c, t, tipo, fecha, desc);
+
+    public ArrayList<Tarea> getTareasOrdenadas(Cultivo cultivo) {
+        return modelo.getTareasOrdenadas(cultivo);
+    }
+
+    public Tarea agregarTareaManual(Cultivo cultivo, TipoTarea tipo, LocalDate fecha, String descripcion)
+            throws HuertoException, RepositoryException {
+        return modelo.agregarTareaManual(cultivo, tipo, fecha, descripcion);
+    }
+
+    public void cambiarEstadoTarea(Cultivo cultivo, Tarea tarea, boolean completada)
+            throws HuertoException, RepositoryException {
+        modelo.cambiarEstadoTarea(cultivo, tarea, completada);
+    }
+
+    public void modificarTarea(Cultivo cultivo, Tarea tarea, TipoTarea tipo, LocalDate fecha, String descripcion)
+            throws HuertoException, RepositoryException {
+        modelo.modificarTarea(cultivo, tarea, tipo, fecha, descripcion);
+    }
+
+    public void eliminarTarea(Cultivo cultivo, Tarea tarea) throws HuertoException, RepositoryException {
+        modelo.eliminarTarea(cultivo, tarea);
+    }
+
+    public LocalDate hoy() {
+        return modelo.hoy();
     }
 }

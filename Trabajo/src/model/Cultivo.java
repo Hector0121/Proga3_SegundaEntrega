@@ -37,6 +37,11 @@ public class Cultivo implements Serializable {
         this.cosechado=false;
         this.tareas = new ArrayList<>();
     }
+
+    public LocalDate getFechaCosecha() {
+        return fechaSiembra.plusDays(diasHastaCosecha);
+    }
+
     
     //Metodos
     @Override 

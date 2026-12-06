@@ -7,26 +7,29 @@ import java.util.UUID;
 public class Tarea implements Serializable {
     //Atributos
     private UUID id;
-    private TipoTarea tipoTarea;
+    private TipoTarea tipo;
     private LocalDate fecha;
     private String descripcion;
-    private boolean complatada;
+    private boolean completada;
     private boolean generada;
 
     //Contructor
     public Tarea(TipoTarea tipoTarea,LocalDate fecha, String descripcion,boolean generada){
         this.id = UUID.randomUUID();
-        this.tipoTarea = tipoTarea;
+        this.tipo = tipoTarea;
         this.fecha = fecha;
         this.descripcion = descripcion;
-        this.complatada = false;
+        this.completada = false;
         this.generada = generada;
     }
 
     public Tarea(){
         this.id = UUID.randomUUID();
-        this.complatada = false;
+        this.completada = false;
 
+    }
+    public boolean isAtrasada(LocalDate hoy) {
+        return !completada && fecha.isBefore(hoy);
     }
 
     //Metodos
@@ -45,55 +48,37 @@ public class Tarea implements Serializable {
 
 
     //Getter y Setters
-    public UUID getId() {
-        return id;
+    public UUID getId() { 
+        return id; 
     }
 
-    //NO hay setter de id
-
-    public TipoTarea getTipoTarea() {
-        return tipoTarea;
-    }
-
-    public void setTipoTarea(TipoTarea tipoTarea) {
-        this.tipoTarea = tipoTarea;
-    }
-
+    public TipoTarea getTipo() { 
+        return tipo;
+     }
+    public void setTipo(TipoTarea tipo) {
+         this.tipo = tipo;
+         }
     public LocalDate getFecha() {
-        return fecha;
-    }
-
-    public void setFecha(LocalDate fecha) {
+         return fecha; 
+        }
+    public void setFecha(LocalDate fecha) { 
         this.fecha = fecha;
-    }
-
+     }
     public String getDescripcion() {
-        return descripcion;
-    }
-
+         return descripcion;
+         }
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+     }
+    public boolean isCompletada() { 
+        return completada; 
     }
-
-    public boolean isComplatada() {
-        return complatada;
-    }
-
-    public void setComplatada(boolean complatada) {
-        this.complatada = complatada;
-    }
-
-    public boolean isGenerada() {
+    public void setCompletada(boolean completada) {
+         this.completada = completada; 
+        }
+    public boolean isGenerada() { 
         return generada;
-    }
-
-    public void setGenerada(boolean generada) {
-        this.generada = generada;
-    }   
-
-    public boolean isAtrasada(LocalDate hoy){
-        return !complatada && fecha.isBefore(hoy);
-    }
+     }
   
 
 
