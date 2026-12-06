@@ -132,6 +132,45 @@ public class Model {
             repository.guardar();
         }
     }
+    //Modificar cultivos
+
+    public void modificarCultivo(Cultivo c, String especie, Familia familia,String bancal,LocalDate fechSiemb, int diasHastaCoasech, int reigoCadaDia) throws HuertoException,RepositoryException{
+
+        //Comporbacion de parametros:
+        if (!comprobarEspecie(especie)) {
+            throw new HuertoException("El nombre de la especie no es válido");
+        }
+        if (!combrobarFamily(familia)) {
+            throw new HuertoException("La familia no es válida");
+        }
+        if (!combrobarBacal(bancal)) {
+            throw new HuertoException("El nombre del bancal no es válido");
+        }
+        if (!combrobarFechaSiembra(fechSiemb)) {
+            throw new HuertoException("La fecha de siembra no es válida");
+        }
+        if (!combrobardiasCosecha(diasHastaCoasech)) {
+            throw new HuertoException("Los días hasta la cosecha deben estar entre 1 y 730");
+        }
+        if (!combrobaRiego(reigoCadaDia, diasHastaCoasech)) {
+            throw new HuertoException("El riego debe ser cada 1 a " + diasHastaCoasech + " días");
+        }
+        especie = especie.trim();
+        bancal = bancal.trim().toUpperCase();
+
+        c.setEspecie(especie);
+        c.setFamilia(familia);
+        c.setBancal(bancal);
+        c.setFechaSiembra(fechSiemb);
+        c.setDiasHastaCosecha(diasHastaCoasech);
+        c.setRiegoCadaDias(reigoCadaDia);
+
+        repository.modificarCultivo(c);
+        if(guardarOp){
+            repository.guardar();
+        }
+
+    }
 
 
 
