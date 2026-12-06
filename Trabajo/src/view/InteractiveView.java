@@ -243,7 +243,7 @@ public class InteractiveView  extends BaseView{
             opcion = redInt("Opción: ");
             switch (opcion) {
                 case 1:
-                    showMessage("Pendiente de implementar.");
+                    modificarCultivo(c);
                     break;
                 case 2:
                     agregarTareaManual(c);
@@ -377,6 +377,57 @@ public class InteractiveView  extends BaseView{
         } catch (RepositoryException e) {
             showErrorMessage(e.getMessage());
             return false;
+        }
+    }
+    private void modificarCultivo(Cultivo c){
+
+        String espc =c.getEspecie();
+        Familia familia =c.getFamilia();
+        String bacal=c.getBancal();
+        LocalDate fechSimb=c.getFechaSiembra();
+        int diasHastCosech=c.getDiasHastaCosecha();
+        int riegoXdias=c.getRiegoCadaDias();
+        int opc;
+        do{
+            System.out.println("1.)Especie");
+            System.out.println("2.)familia");
+            System.out.println("3.)Bancal");
+            System.out.println("4.)Fecha de Siembra");
+            System.out.println("5.)Dias hasta la cosecha");
+            System.out.println("6.)Reigo cada dia");
+            System.out.println("0.)Salir ");
+            opc=redInt("Introduce opcion:");
+
+            switch (opc) {
+                case 1:
+                    espc =redaText("Introduce el nombre de la especie:");
+                    
+                    break;
+                case 2:
+                    familia =leerFamilia();
+                    break;
+                case 3:
+                    bacal= redaText("Introduce el bancal");
+                    break;
+                case 4:
+                    fechSimb=redDate("Introudce la echa de siembra");
+                    break;
+                case 5:
+                    diasHastCosech=redInt("Introudce los dias hasta la cosecha");
+                    break;
+                case 6:
+                    riegoXdias= redInt("Introduce el numeorde veces q se riego el cultivo");
+                    break;
+                default:
+                    showErrorMessage("OPcion no valida");
+                    break;
+            }
+        }while(opc !=0);
+        
+        try {
+            controller.modificarCut(c, espc, familia, bacal, fechSimb, riegoXdias, opc);
+        } catch (Exception e) {
+            showErrorMessage(e.getMessage());
         }
     }
 }

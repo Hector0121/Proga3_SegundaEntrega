@@ -53,6 +53,9 @@ public class Controller {
     public void eliminarCult(Cultivo c) throws RepositoryException{
         model.eliminarCultivo(c);
     }
+    public void modificarCut(Cultivo c, String especie, Familia familia, String bancal,LocalDate fechSiemb, int diasHatCosech, int riegoCadaDi) throws HuertoException, RepositoryException{
+        return model.modificarCultivo(c, especie, familia, bancal, fechSiemb, diasHatCosech, riegoCadaDi);
+    }
 
     public Tarea agregaTareaManual(Cultivo c, TipoTarea tipo, LocalDate fecha, String descp) throws HuertoException, RepositoryException{
         return model.agregarTareaManual(c, tipo, fecha, descp);
