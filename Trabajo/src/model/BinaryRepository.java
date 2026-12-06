@@ -1,4 +1,11 @@
 package model;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInput;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 
 public class BinaryRepository implements IRepository {
@@ -9,11 +16,31 @@ public class BinaryRepository implements IRepository {
 
     public void cargar() throws RepositoryException {
         // Implementación de carga desde un archivo binario
+        File f = new File(System.getProperty("user.home")+File.separator+"germina.bin");
+        if(!f.exists()){
+            return;
+        }
+        try (ObjectInputStream obj= new ObjectInputStream(new FileInputStream(f))){
+            
+            cult=(ArrayList <Cultivo>)obj.readObject();
+        } catch (IOException  | ClassNotFoundException e) {
+            throw new RepositoryException("No se puede abrir el fichero .bin",e);
+            // TODO: handle exception
+        }
+        
     }
 
     @Override 
     public  void guardar () throws RepositoryException {
         // Implementación de guardado en un archivo binario
+        File f = new File(System.getProperty("user.home")+File.separator+"germina.bin");
+
+        try (ObjectOutputStream obj = new ObjectOutputStream(new FileOutputStream(f))){
+            obj.writeObject(cult);
+            
+        } catch (IOException e) {
+            throw new RepositoryException("NO se puede guardar el fichero .bin",e);
+        }
     }
 
     @Override  
