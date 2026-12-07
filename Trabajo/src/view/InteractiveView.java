@@ -470,7 +470,10 @@ public  class InteractiveView extends BaseView {
                     String estado= t.isAtrasada(hoy)? "ATRASADA": "PENDIENTE";
                     System.out.println((i+1)+estado+t.getFecha()+t.getTipo()+c.getEspecie()+ "Bancal:"+c.getBancal() + "-"+t.getDescripcion());
                 }
-                int num=leerEntero("Num  d l tarea ha marcar como completada (0 sino quieres marcar inguna)");
+                int num;
+                do{
+                    num=leerEntero("Num  d l tarea ha marcar como completada (0 sino quieres marcar inguna)");
+                }while(num <0 || num>agenda.size());
                 if(num==0){
                     return;
                 }
