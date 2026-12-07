@@ -1,6 +1,6 @@
 
 
-import controller.*;
+import controlador.*;
 import model.*;
 import view.*;
 
@@ -37,7 +37,7 @@ public class App {
             System.err.println(e.getMessage());
             System.err.println("Uso: java -jar germina.jar [--save each|exit] [--ascii]");
             System.exit(1);
-            
+
         }
 
         // 2. Montar el MVC (las instancias concretas dependen de los parámetros)
@@ -45,7 +45,7 @@ public class App {
         IBackupIO exportador = new JSONBackupIO();
         Model modelo = new Model(repositorio, exportador, guardarCadaOperacion);
         BaseView vista = new InteractiveView(modoAscii);
-        Controller controlador = new Controller(modelo, vista);
+        Controlador controlador = new Controlador(modelo, vista);
 
         vista.setControlador(controlador);
         controlador.iniciar();

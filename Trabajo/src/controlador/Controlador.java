@@ -1,4 +1,4 @@
-package controller;
+package controlador;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -15,11 +15,11 @@ import model.TareaCultivo;
 import model.TipoTarea;
 import view.BaseView;
 
-public class Controller {
+public class Controlador {
     private final Model modelo;
     private final BaseView vista;
 
-    public Controller(Model modelo, BaseView vista) {
+    public Controlador(Model modelo, BaseView vista) {
         this.modelo = modelo;
         this.vista = vista;
     }

@@ -1,10 +1,12 @@
 package view;
-import controller.Controller;
+
+
+import controlador.Controlador;
 public abstract class  BaseView {
 
-    protected Controller controller;
-    public void setControlador(Controller c){
-        this.controller=c;
+    protected Controlador controlador;
+    public void setControlador(Controlador c){
+        this.controlador=c;
     }
 
     public abstract void iniciar();

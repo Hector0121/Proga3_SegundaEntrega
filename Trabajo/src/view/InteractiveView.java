@@ -42,20 +42,20 @@ public  class InteractiveView extends BaseView {
                         mostrarAgenda();
                         break;
                     case 3 : 
-                        new CalendarMenu(controller,this, modoAscii).ejecutar();
+                        new CalendarMenu(controlador,this, modoAscii).ejecutar();
                         break;
                     case 4 : 
                         menuJson();
                         break;
                     case 0 : {
-                        controller.finalizar();
+                        controlador.finalizar();
                         salir = true;
                     }
                 }
             }
         } catch (NoSuchElementException e) {   // entrada cerrada (Ctrl+D / Ctrl+Z)
             showErrorMessage("Entrada cerrada.");
-            controller.finalizar();
+            controlador.finalizar();
         }
     }
 
@@ -132,7 +132,7 @@ public  class InteractiveView extends BaseView {
             int dias = leerEntero("Días hasta la cosecha: ");
             int riego = leerEntero("Regar cada cuántos días: ");
 
-            controller.agregarCultivo(especie, familia, bancal, fechaSiembra, dias, riego);
+            controlador.agregarCultivo(especie, familia, bancal, fechaSiembra, dias, riego);
             showMessage("Cultivo agregado.");
         } catch (HuertoException | RepositoryException e) {
             showErrorMessage(e.getMessage());
@@ -141,7 +141,7 @@ public  class InteractiveView extends BaseView {
 
     private void listarTodos() {
         try {
-            elegirYVerDetalle(controller.getCultivosPorFecha());
+            elegirYVerDetalle(controlador.getCultivosPorFecha());
         } catch (RepositoryException e) {
             showErrorMessage(e.getMessage());
         }
@@ -149,7 +149,7 @@ public  class InteractiveView extends BaseView {
 
     private void listarPorBancal() {
         try {
-            ArrayList<String> bancales = controller.getBancales();
+            ArrayList<String> bancales = controlador.getBancales();
             if (bancales.isEmpty()) {
                 showMessage("No hay cultivos todavía.");
                 return;
@@ -159,7 +159,7 @@ public  class InteractiveView extends BaseView {
                 System.out.println((i + 1) + ". " + bancales.get(i));
             }
             int opcion = leerEntero("Elige bancal: ", 1, bancales.size());
-            elegirYVerDetalle(controller.getCultivosPorBancal(bancales.get(opcion - 1)));
+            elegirYVerDetalle(controlador.getCultivosPorBancal(bancales.get(opcion - 1)));
         } catch (RepositoryException e) {
             showErrorMessage(e.getMessage());
         }
@@ -228,8 +228,8 @@ public  class InteractiveView extends BaseView {
         System.out.println("Estado: " + (c.isCosechado() ? "cosechado" : "en cultivo"));
         System.out.println("Tareas:");
 
-        LocalDate hoy = controller.hoy();
-        ArrayList<Tarea> tareas = controller.getTareasOrdenadas(c);
+        LocalDate hoy = controlador.hoy();
+        ArrayList<Tarea> tareas = controlador.getTareasOrdenadas(c);
         for (int i = 0; i < tareas.size(); i++) {
             Tarea t = tareas.get(i);
             String estado = t.isCompletada() ? "COMPLETADA" : (t.isAtrasada(hoy) ? "ATRASADA" : "PENDIENTE");
@@ -274,7 +274,7 @@ public  class InteractiveView extends BaseView {
                 break;
                 case 0 : 
                     try {
-                        controller.modificarCultivo(c, especie, familia, bancal, fechaSiembra, dias, riego);
+                        controlador.modificarCultivo(c, especie, familia, bancal, fechaSiembra, dias, riego);
                         showMessage("Cultivo modificado.");
                         seguir = false;
                     } catch (HuertoException | RepositoryException e) {
@@ -292,7 +292,7 @@ public  class InteractiveView extends BaseView {
             return false;
         }
         try {
-            controller.eliminarCultivo(c);
+            controlador.eliminarCultivo(c);
             showMessage("Cultivo eliminado.");
             return true;
         } catch (RepositoryException e) {
@@ -308,7 +308,7 @@ public  class InteractiveView extends BaseView {
             TipoTarea tipo = leerTipoTarea();
             LocalDate fecha = leerFecha("Fecha de la tarea (AAAA-MM-DD): ");
             String descripcion = leerTexto("Descripción: ");
-            controller.agregarTareaManual(c, tipo, fecha, descripcion);
+            controlador.agregarTareaManual(c, tipo, fecha, descripcion);
             showMessage("Tarea añadida.");
         } catch (HuertoException | RepositoryException e) {
             showErrorMessage(e.getMessage());
@@ -316,7 +316,7 @@ public  class InteractiveView extends BaseView {
     }
 
     private void gestionarTarea(Cultivo c) {
-        ArrayList<Tarea> tareas = controller.getTareasOrdenadas(c);
+        ArrayList<Tarea> tareas = controlador.getTareasOrdenadas(c);
         if (tareas.isEmpty()) {
             showMessage("Este cultivo no tiene tareas.");
             return;
@@ -334,19 +334,19 @@ public  class InteractiveView extends BaseView {
         try {
             switch (leerEntero("Opción: ", 0, 3)) {
                 case 1 :
-                    controller.cambiarEstadoTarea(c, t, !t.isCompletada());
+                    controlador.cambiarEstadoTarea(c, t, !t.isCompletada());
                     showMessage(t.isCompletada() ? "Tarea completada." : "Tarea pendiente.");
                 break;
                 case 2:
                     TipoTarea tipo = leerTipoTarea();
                     LocalDate fecha = leerFecha("Nueva fecha (AAAA-MM-DD): ");
                     String descripcion = leerTexto("Nueva descripción: ");
-                    controller.modificarTarea(c, t, tipo, fecha, descripcion);
+                    controlador.modificarTarea(c, t, tipo, fecha, descripcion);
                     showMessage("Tarea modificada.");
                 break;
                 case 3 :
                     if (confirmar("¿Eliminar esta tarea?")) {
-                        controller.eliminarTarea(c, t);
+                        controlador.eliminarTarea(c, t);
                         showMessage("Tarea eliminada.");
                     }
                 break;
@@ -383,7 +383,7 @@ public  class InteractiveView extends BaseView {
     //Muestra los bancales existentes y deja escribir uno (existente o nuevo
     private String leerBancal() {
         try {
-            ArrayList<String> bancales = controller.getBancales();
+            ArrayList<String> bancales = controlador.getBancales();
             if (!bancales.isEmpty()) {
                 System.out.println("Bancales existentes: " + String.join(", ", bancales));
             }
@@ -444,7 +444,7 @@ public  class InteractiveView extends BaseView {
 
     //Rotacion de cultivos
     private boolean confirmarRotacion(String bancal, Familia FAMILIA, LocalDate fechaSiembra,Cultivo excluir)throws RepositoryException{
-        List<Cultivo> conflictos= controller.getConflictRotacion(bancal, FAMILIA, fechaSiembra, excluir);
+        List<Cultivo> conflictos= controlador.getConflictRotacion(bancal, FAMILIA, fechaSiembra, excluir);
         if(conflictos.isEmpty()){
             return true;
         }
@@ -460,12 +460,12 @@ public  class InteractiveView extends BaseView {
     private void mostrarAgenda(){
         try{
             while (true) {
-                ArrayList<TareaCultivo> agenda= controller.getAgenda();
+                ArrayList<TareaCultivo> agenda= controlador.getAgenda();
                 if(agenda.isEmpty()){
                     showErrorMessage("NO hay tareas pendientes en los proximos 7 dias");
                     return;
                 }
-                LocalDate hoy= controller.hoy();
+                LocalDate hoy= controlador.hoy();
                 System.out.println("|---AGENDA---|");
                 for(int i=0;i<agenda.size();i++){
                     Tarea t=agenda.get(i).getTarea();
@@ -476,13 +476,13 @@ public  class InteractiveView extends BaseView {
                 }
                 int num;
                 do{
-                    num=leerEntero("Nmerode la tarea a marcar como completada (0 sino quieres marcar inguna)");
+                    num=leerEntero("Numero de la tarea a marcar como completada (0 sino quieres marcar ninguna)");
                 }while(num <0 || num>agenda.size());
                 if(num==0){
                     return;
                 }
                 TareaCultivo elegida= agenda.get(num-1);
-                controller.cambiarEstadoTarea(elegida.getCultivo(), elegida.getTarea(),true);
+                controlador.cambiarEstadoTarea(elegida.getCultivo(), elegida.getTarea(),true);
                 showMessage("Tarea Completada con exito");
                 }
 
@@ -506,10 +506,10 @@ public  class InteractiveView extends BaseView {
         String nombre = leerTexto("Nombre del fichero (en tu carpeta de usuario): ");
         try {
             if (opcion == 1) {
-                int n = controller.exportarCultivos(nombre);
+                int n = controlador.exportarCultivos(nombre);
                 showMessage("Exportados " + n + " cultivo(s) a " + nombre);
             } else {
-                ArrayList<Cultivo> importados = controller.importarCultivos(nombre);
+                ArrayList<Cultivo> importados = controlador.importarCultivos(nombre);
                 if (importados.isEmpty()) {
                     showMessage("No se ha importado ningún cultivo (duplicados o no válidos).");
                 } else {

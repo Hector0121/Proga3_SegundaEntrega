@@ -1,14 +1,17 @@
 package view;
 
 
-import controller.Controller;
 import es.usal.progiii.calendar.ConsoleCalendar;
 import es.usal.progiii.calendar.EventStyle;
+
+
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
+
+import controlador.Controlador;
 import model.RepositoryException;
 import model.Tarea;
 import model.TareaCultivo;
@@ -16,7 +19,7 @@ import model.TipoTarea;
 
 public class CalendarMenu {
     //Atributos
-    private final Controller controller;
+    private final Controlador controlador;
     private final InteractiveView view;
     private  final boolean modoAscii;
     private final ConsoleCalendar calendario= new ConsoleCalendar();
@@ -28,8 +31,8 @@ public class CalendarMenu {
 
      //Constructor
 
-     public  CalendarMenu (Controller controller, InteractiveView view, boolean modoAscii){
-        this.controller=controller;
+     public  CalendarMenu (Controlador controlador, InteractiveView view, boolean modoAscii){
+        this.controlador=controlador;
         this.view=view;
         this.modoAscii=modoAscii;
         this.calendario.setModoAscii(modoAscii);
@@ -37,7 +40,7 @@ public class CalendarMenu {
      //Metdos de la clase calendarios
      //Case del menu con sus "metodos"/funcions dentro de cada case dp d la opcion
      public void ejecutar(){
-        reference=controller.hoy();
+        reference=controlador.hoy();
         vistMensual=true;
         filterBancal=null;
         filterTypeTask=null;
@@ -65,7 +68,7 @@ public class CalendarMenu {
                     reference=view.leerFecha("Introduce la fecha a la q quieres acceder: ");
                     break;
                 case 6:
-                    reference=controller.hoy();
+                    reference=controlador.hoy();
                     break;
                 case 7:
                     elegirBancal();
@@ -89,7 +92,7 @@ public class CalendarMenu {
 
      //Dibujo del calendario
      private void dibujar(){
-        LocalDate hoy = controller.hoy();
+        LocalDate hoy = controlador.hoy();
         calendario.limpiarEventos();
         calendario.setHoy(hoy);
         calendario.setSubtitulo("Bancal:" + (filterBancal==null ? "todos" : filterBancal ) + "|Types: " + (filterTypeTask==null? "todos": filterTypeTask));
@@ -111,7 +114,7 @@ public class CalendarMenu {
         //try-catch
 
         try {
-            ArrayList<TareaCultivo> tareas= controller.getTareas(desde, hasta, filterBancal,filterTypeTask);
+            ArrayList<TareaCultivo> tareas= controlador.getTareas(desde, hasta, filterBancal,filterTypeTask);
             String separatos=modoAscii ? "-" : ".";
 
             for(TareaCultivo tc :tareas){
@@ -150,7 +153,7 @@ public class CalendarMenu {
      }
      private void elegirBancal(){
         try {
-            ArrayList<String> bancales =controller.getBancales();
+            ArrayList<String> bancales =controlador.getBancales();
             if(bancales.isEmpty()){
                 view.showErrorMessage("Todavía no hay bancales.");
                 return;
