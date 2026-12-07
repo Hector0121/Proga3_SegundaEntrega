@@ -86,9 +86,7 @@ public  class InteractiveView extends BaseView {
         System.out.println("0. Salir");
     }
 
-    private void pendiente(String opcion) {
-        showMessage("'" + opcion + "' aún no está implementado.");
-    }
+    
     //Mostrar cultivos
     private void menuCultivos() {
         int opcion;
@@ -113,7 +111,7 @@ public  class InteractiveView extends BaseView {
                 case 0:
                     break;
                 default : 
-                showMessage("OPcion no valida");
+                showMessage("Opcion no valida");
             }
         } while (opcion != 0);
     }
@@ -210,9 +208,10 @@ public  class InteractiveView extends BaseView {
                         opcion = 0;   // el cultivo ya no existe: salir del detalle
                     }
                     break;
-                
+                case 0:
+                    break;
                 default :
-                showErrorMessage("OPcion no valida");
+                showErrorMessage("Opcion no valida");
             }
         } while (opcion != 0);
     }
@@ -351,8 +350,10 @@ public  class InteractiveView extends BaseView {
                         showMessage("Tarea eliminada.");
                     }
                 break;
+                case 0:
+                    break;
                 default :
-                showErrorMessage("Opcion no valisa");
+                showErrorMessage("Opcion no valida");
                 break;
             }
         } catch (HuertoException | RepositoryException e) {
@@ -461,7 +462,7 @@ public  class InteractiveView extends BaseView {
             while (true) {
                 ArrayList<TareaCultivo> agenda= controller.getAgenda();
                 if(agenda.isEmpty()){
-                    showErrorMessage("NO hay tareas pendientes en los prox 7 dias");
+                    showErrorMessage("NO hay tareas pendientes en los proximos 7 dias");
                     return;
                 }
                 LocalDate hoy= controller.hoy();
@@ -475,7 +476,7 @@ public  class InteractiveView extends BaseView {
                 }
                 int num;
                 do{
-                    num=leerEntero("Num  d l tarea ha marcar como completada (0 sino quieres marcar inguna)");
+                    num=leerEntero("Nmerode la tarea a marcar como completada (0 sino quieres marcar inguna)");
                 }while(num <0 || num>agenda.size());
                 if(num==0){
                     return;
@@ -497,7 +498,7 @@ public  class InteractiveView extends BaseView {
         System.out.println("2.Imprt cultivos");
         System.out.println("0.Salir");
         //Le metemosun rango con la fucion  pq no hacemos case en este caso 
-        int opcion= leerEntero("Introduce opcion",0,2);
+        int opcion= leerEntero("Introduce opcion: ",0,2);
         if(opcion==0){
             return;
         }
