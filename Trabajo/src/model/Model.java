@@ -407,7 +407,7 @@ public class Model {
     }
 
     //Calendario
-    public ArrayList<TareaCultivo> getTarea(LocalDate desde, LocalDate hasta, String bancal,TipoTarea type) throws RepositoryException{
+    public ArrayList<TareaCultivo> getTareas(LocalDate desde, LocalDate hasta, String bancal,TipoTarea type) throws RepositoryException{
         String bancalNomrl=(bancal==null)? null:bancal.trim().toUpperCase();
         ArrayList<TareaCultivo> result= new ArrayList<>();
 

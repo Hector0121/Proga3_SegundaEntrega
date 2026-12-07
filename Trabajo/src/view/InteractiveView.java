@@ -110,6 +110,8 @@ public  class InteractiveView extends BaseView {
                 case 3:
                      listarPorBancal();
                      break;
+                case 0:
+                    break;
                 default : 
                 showMessage("OPcion no valida");
             }

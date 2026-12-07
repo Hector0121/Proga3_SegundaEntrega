@@ -128,6 +128,6 @@ public class Controller {
     //Calendario
 
     public ArrayList<TareaCultivo> getTareas(LocalDate desde, LocalDate hasta, String bancal, TipoTarea type) throws RepositoryException{
-        return  modelo.getTarea(desde, hasta, bancal, type);
+        return  modelo.getTareas(desde, hasta, bancal, type);
     }
 }
