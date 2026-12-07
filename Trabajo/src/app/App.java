@@ -37,6 +37,7 @@ public class App {
             System.err.println(e.getMessage());
             System.err.println("Uso: java -jar germina.jar [--save each|exit] [--ascii]");
             System.exit(1);
+            
         }
 
         // 2. Montar el MVC (las instancias concretas dependen de los parámetros)
