@@ -381,7 +381,7 @@ public class Model {
             importados.add(c);
 
         }
-        if(importados.isEmpty()){
+        if(!importados.isEmpty()){
             guardarSiProcede();
         }
         return importados;

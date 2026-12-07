@@ -44,7 +44,7 @@ public class CalendarMenu {
 
         boolean salir=false;// bandera para salir de while
 
-        while(salir){
+        while(!salir){
             dibujar();
             mostraOpc();
             int opci=view.leerEntero("Opcion",0,9);
@@ -81,8 +81,7 @@ public class CalendarMenu {
                     salir=true;
                     break;
             
-                default:
-                    break;
+                
             }
         }
 
@@ -154,6 +153,7 @@ public class CalendarMenu {
             ArrayList<String> bancales =controller.getBancales();
             if(bancales.isEmpty()){
                 view.showErrorMessage("NO hay bancales todavia");
+                return;
             }
             System.out.println("Bnacales existentes");
             for(int i=0;i<bancales.size();i++){
