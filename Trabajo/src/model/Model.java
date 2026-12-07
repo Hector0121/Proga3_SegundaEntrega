@@ -5,7 +5,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
-
+import java.util.UUID;
+import java.util.HashSet;
 
 
 public class Model {
@@ -322,16 +323,16 @@ public class Model {
     // Como fucnionara este metodo,  pillaremos TODAS  las atareas en un rago detiempo d 0-7 dias
     //Despes eliminaremos d elaslista dnd estan tods las tareas las que estan completadas
     //or ultimo añadiremos las treas atraada
-    public ArrayList<TareaCultivos> getAgenda()throws RepositoryException{
+    public ArrayList<TareaCultivo> getAgenda()throws RepositoryException{
         LocalDate hoy= hoy();
         LocalDate limite= hoy.plusDays(7);
-        ArrayList<TareaCultivos> agenda= new ArrayList<>();
+        ArrayList<TareaCultivo> agenda= new ArrayList<>();
 
         // Añadimos todas las tareas en ese rango
-        for(Cultivo c: repositorio.getTodosCultivos()){
+        for(Cultivo c: repositorio.getTodosLosCultivos()){
             for(Tarea t: c.getTareas()){
                 if(!t.getFecha().isBefore(hoy) && !t.getFecha().isAfter(limite)){
-                    agenda.add(new TareaCultivos(c,t));
+                    agenda.add(new TareaCultivo(c,t));
                 }
             }
         }
@@ -341,7 +342,7 @@ public class Model {
         agenda.removeIf(tc-> tc.getTarea().isCompletada());
 
         //Añadimos las tareas q estan atrasadas
-        for(Cultivo c: repositorio.getTodosCultivos()){
+        for(Cultivo c: repositorio.getTodosLosCultivos()){
             for(Tarea t: c.getTareas()){
                 if(t.isAtrasada(hoy)){
                     agenda.add(new TareaCultivo(c,t));
@@ -356,34 +357,34 @@ public class Model {
     }
 
     //IMpor y Expor en JSOn
-    public int exportarCultivos(String nombFich)throws ReposioryException, BackupIOException{
-        ArrayList<Cultivo> cultivos= repositorio.getTodosCultivos();
+    public int exportarCultivos(String nombFich)throws RepositoryException, BackupIOException{
+        ArrayList<Cultivo> cultivos= repositorio.getTodosLosCultivos();
         exportador.exportarCultivos(cultivos, nombFich);
         return cultivos.size();
     }
-    public ArrayList<Cultivo> importarCultivos(String nombFich)throws ReposioryException, BackupIOException{
+    public ArrayList<Cultivo> importarCultivos(String nombFich)throws RepositoryException, BackupIOException{
         ArrayList<Cultivo> leidos= exportador. importarCultivos(nombFich);
 
         Set<UUID> idsExistentes = new HashSet<>();
-        for(Cultivo c:repositorio.getTodosCultivos()){
+        for(Cultivo c:repositorio.getTodosLosCultivos()){
             idsExistentes.add(c.getId());
         }
 
-        ArrayList<Cultivo> import = new ArrayList<>();
+        ArrayList<Cultivo> importados = new ArrayList<>();
 
         for(Cultivo c:leidos){
-            if(!esImport(c) || idsExistentes.contains(c.getId())){
+            if(!esImportable(c) || idsExistentes.contains(c.getId())){
                 continue;
             }
             repositorio.agregarCultivo(c);
             idsExistentes.add(c.getId());
-            import.add(c);
+            importados.add(c);
 
         }
-        if(impot.isEmpty()){
+        if(importados.isEmpty()){
             guardarSiProcede();
         }
-        return import;
+        return importados;
     }
 
     //Metodos de ayuda para Json

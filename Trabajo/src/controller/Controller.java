@@ -123,6 +123,6 @@ public class Controller {
         return modelo.exportarCultivos(nombFich);
      }
      public ArrayList<Cultivo> importarCultivos(String nombFich) throws RepositoryException, BackupIOException{
-        return modelo.importarCulti(nombFich);
+        return modelo.importarCultivos(nombFich);
      }
 }
