@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 
 
@@ -321,7 +322,7 @@ public class Model {
     // Como fucnionara este metodo,  pillaremos TODAS  las atareas en un rago detiempo d 0-7 dias
     //Despes eliminaremos d elaslista dnd estan tods las tareas las que estan completadas
     //or ultimo añadiremos las treas atraada
-    public ArrayList<TareaCultivos> getAgeda()throws RepositoryException{
+    public ArrayList<TareaCultivos> getAgenda()throws RepositoryException{
         LocalDate hoy= hoy();
         LocalDate limite= hoy.plusDays(7);
         ArrayList<TareaCultivos> agenda= new ArrayList<>();
@@ -354,5 +355,53 @@ public class Model {
         return agenda;
     }
 
-    //
+    //IMpor y Expor en JSOn
+    public int exportarCultivos(String nombFich)throws ReposioryException, BackupIOException{
+        ArrayList<Cultivo> cultivos= repositorio.getTodosCultivos();
+        exportador.exportarCultivos(cultivos, nombFich);
+        return cultivos.size();
+    }
+    public ArrayList<Cultivo> importarCultivos(String nombFich)throws ReposioryException, BackupIOException{
+        ArrayList<Cultivo> leidos= exportador. importarCultivos(nombFich);
+
+        Set<UUID> idsExistentes = new HashSet<>();
+        for(Cultivo c:repositorio.getTodosCultivos()){
+            idsExistentes.add(c.getId());
+        }
+
+        ArrayList<Cultivo> import = new ArrayList<>();
+
+        for(Cultivo c:leidos){
+            if(!esImport(c) || idsExistentes.contains(c.getId())){
+                continue;
+            }
+            repositorio.agregarCultivo(c);
+            idsExistentes.add(c.getId());
+            import.add(c);
+
+        }
+        if(impot.isEmpty()){
+            guardarSiProcede();
+        }
+        return import;
+    }
+
+    //Metodos de ayuda para Json
+    private boolean esImportable(Cultivo c) {
+    if (c == null || c.getId() == null || c.getTareas() == null) {
+        return false;
+    }
+    for (Tarea t : c.getTareas()) {
+        if (t == null || t.getId() == null || t.getTipo() == null || t.getFecha() == null) {
+            return false;
+        }
+    }
+    try {
+        validarCultivo(c.getEspecie(), c.getFamilia(), c.getBancal(), c.getFechaSiembra(),
+                c.getDiasHastaCosecha(), c.getRiegoCadaDias());
+    } catch (HuertoException e) {
+        return false;
+    }
+    return true;
+    }
 }

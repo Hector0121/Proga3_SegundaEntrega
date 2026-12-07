@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
+import model.BackupIOException;
 import model.Cultivo;
 import model.Familia;
 import model.HuertoException;
@@ -40,7 +41,7 @@ public  abstract class InteractiveView extends BaseView {
                         pendiente("Calendario");
                         break;
                     case 4 : 
-                        pendiente("Exportar/importar");
+                        menuJson();
                         break;
                     case 0 : {
                         controller.finalizar();
@@ -477,5 +478,38 @@ public  abstract class InteractiveView extends BaseView {
         }catch(HuertoException | RepositoryException e){
             showErrorMessage(e.getMessage());
         }
+    }
+    // menu de exportar Json
+
+    private void menuJson(){
+        System.out.println("---Exportar/importar---");
+        System.out.println("1.Expo cultivos");
+        System.out.println("2.Imprt cultivos");
+        System.out.println("0.Salir");
+        int opcion= leerEntero("Introduce opcion");
+        if(opcion==0){
+            return;
+        }
+
+        String nombre = leerTexto("Nombre del fichero (en tu carpeta de usuario): ");
+        try {
+            if (opcion == 1) {
+                int n = controller.exportarCultivos(nombre);
+                showMessage("Exportados " + n + " cultivo(s) a " + nombre);
+            } else {
+                ArrayList<Cultivo> importados = controller.importarCultivos(nombre);
+                if (importados.isEmpty()) {
+                    showMessage("No se ha importado ningún cultivo (duplicados o no válidos).");
+                } else {
+                    showMessage("Importados " + importados.size() + " cultivo(s):");
+                    for (Cultivo c : importados) {
+                        System.out.println(" - " + c.getEspecie() + " (bancal " + c.getBancal() + ")");
+                    }
+                }
+            }
+        } catch (RepositoryException | BackupIOException e) {
+            showErrorMessage(e.getMessage());
+        }
+
     }
 }

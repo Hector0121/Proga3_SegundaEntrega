@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import model.BackupIOException;
 import model.Cultivo;
 import model.Familia;
 import model.HuertoException;
@@ -117,4 +118,11 @@ public class Controller {
     public ArrayList<TareaCultivo> getAgenda()throws RepositoryException{
         return modelo.getAgenda();
     }
+    //JSON
+     public int exportarCultivos(String nombFich) throws RepositoryException, BackupIOException{
+        return modelo.exportarCultivos(nombFich);
+     }
+     public ArrayList<Cultivo> importarCultivos(String nombFich) throws RepositoryException, BackupIOException{
+        return modelo.importarCulti(nombFich);
+     }
 }
