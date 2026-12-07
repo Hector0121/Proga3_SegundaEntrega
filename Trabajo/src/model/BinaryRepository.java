@@ -54,11 +54,10 @@ public class BinaryRepository implements IRepository {
     public void eliminarCultivo(Cultivo cultivo) throws RepositoryException {
         // Implementación de eliminar un cultivo
         //Hay q comprobar que el cultivo q nos pasan este en al AryyList
-        boolean comprobar= cult.equals(cultivo);
-        if(!comprobar){
-            throw new RepositoryException("El cultivo no existe el cultivo(no se puede eliminar)");
-        }else{
-            cult.remove(cultivo);
+        boolean borrado = cult.remove(cultivo);
+
+        if(!borrado){
+            throw new RepositoryException("El cultio no existe, por lo tanto no se puede elimiar");
         }
 
         

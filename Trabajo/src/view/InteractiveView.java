@@ -490,7 +490,8 @@ public  class InteractiveView extends BaseView {
         System.out.println("1.Expo cultivos");
         System.out.println("2.Imprt cultivos");
         System.out.println("0.Salir");
-        int opcion= leerEntero("Introduce opcion");
+        //Le metemosun rango con la fucion  pq no hacemos case en este caso 
+        int opcion= leerEntero("Introduce opcion",0,2);
         if(opcion==0){
             return;
         }

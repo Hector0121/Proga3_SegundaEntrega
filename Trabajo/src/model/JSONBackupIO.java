@@ -41,7 +41,7 @@ public  class JSONBackupIO implements IBackupIO {
             String json =gson.toJson(cultivos);
             Files.write(ruta, json.getBytes(StandardCharsets.UTF_8));
         } catch (IOException e) {
-            throw new BackupIOException("No s epuede abrir el fichero");
+            throw new BackupIOException("No se puede abrir el fichero",e);
         }
     } 
 
@@ -62,7 +62,7 @@ public  class JSONBackupIO implements IBackupIO {
                 throw new BackupIOException("El fichero esta vacio");
             }
             return  new ArrayList<>(Arrays.asList(leidos));
-        } catch (IOException | JsonParseException e) {
+        } catch (IOException | JsonParseException  | DateTimeException e) {
             throw new BackupIOException(("No se puedo leer el fichro"));
         }
     }
