@@ -405,4 +405,31 @@ public class Model {
     }
     return true;
     }
+
+    //Calendario
+    public ArrayList<TareaCultivo> getTarea(LocalDate desde, LocalDate hasta, String bancal,TipoTarea type) throws RepositoryException{
+        String bancalNomrl=(bancal==null)? null:bancal.trim().toUpperCase();
+        ArrayList<TareaCultivo> result= new ArrayList<>();
+
+        for(Cultivo c: repositorio.getTodosLosCultivos()){
+            if(bancalNomrl !=null && !c.getBancal().equals(bancalNomrl)){
+                continue;
+                //Comprobaciones
+            }
+            for(Tarea t:c.getTareas()){
+                if(type !=null && t.getTipo() != type){
+                    continue;
+                }
+                if(t.getFecha().isBefore(desde) || t.getFecha().isAfter(hasta)){
+                    continue;
+                }
+                //fitramos 
+                result.add(new TareaCultivo(c, t));
+            }
+        }
+
+        //Ordenamos
+        result.sort((a,b) -> a.getTarea().getFecha().compareTo(b.getTarea().getFecha()));
+        return result;
+    }
 }

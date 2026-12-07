@@ -16,7 +16,7 @@ import model.Tarea;
 import model.TareaCultivo;
 import model.TipoTarea;
 
-/** Vista interactiva por consola. Solo hace E/S: la lógica de negocio es del modelo. */
+
 public  class InteractiveView extends BaseView {
 
     private final Scanner scanner = new Scanner(System.in);
@@ -26,7 +26,7 @@ public  class InteractiveView extends BaseView {
         this.modoAscii=modoAscii;
     }
 
-    // ---------------------------------------------------------------- BaseView
+    // @Overrides d BaseView
 
     @Override
     public void iniciar() {
@@ -42,7 +42,7 @@ public  class InteractiveView extends BaseView {
                         mostrarAgenda();
                         break;
                     case 3 : 
-                        pendiente("Calendario");
+                        new CalendarMenu(controller,this, modoAscii).ejecutar();
                         break;
                     case 4 : 
                         menuJson();
@@ -369,7 +369,7 @@ public  class InteractiveView extends BaseView {
         return familias[leerEntero("Elige familia: ", 1, familias.length) - 1];
     }
 
-    private TipoTarea leerTipoTarea() {
+    public TipoTarea leerTipoTarea() {
         TipoTarea[] tipos = TipoTarea.values();
         for (int i = 0; i < tipos.length; i++) {
             System.out.println((i + 1) + ". " + tipos[i]);
@@ -377,7 +377,7 @@ public  class InteractiveView extends BaseView {
         return tipos[leerEntero("Elige el tipo de tarea: ", 1, tipos.length) - 1];
     }
 
-    /** Muestra los bancales existentes y deja escribir uno (existente o nuevo). */
+    //Muestra los bancales existentes y deja escribir uno (existente o nuevo
     private String leerBancal() {
         try {
             ArrayList<String> bancales = controller.getBancales();
@@ -393,18 +393,18 @@ public  class InteractiveView extends BaseView {
     // Lectura d teclado (robusta)
 
     // Leer texto 
-    private String leerTexto(String mensaje) {
+    public String leerTexto(String mensaje) {
         System.out.print(mensaje);
         return scanner.nextLine().trim();
     }
 
     //Leer un entero
-    private int leerEntero(String mensaje) {
+    public  int leerEntero(String mensaje) {
         return leerEntero(mensaje, Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     //Leer un entero con rango x si se necesita
-    private int leerEntero(String mensaje, int min, int max) {
+    public  int leerEntero(String mensaje, int min, int max) {
         while (true) {
             try {
                 int valor = Integer.parseInt(leerTexto(mensaje));
@@ -419,7 +419,7 @@ public  class InteractiveView extends BaseView {
     }
 
     //Leer un echa con fromato a trvaes de LOcalDate
-    private LocalDate leerFecha(String mensaje) {
+    public  LocalDate leerFecha(String mensaje) {
         while (true) {
             try {
                 return LocalDate.parse(leerTexto(mensaje));

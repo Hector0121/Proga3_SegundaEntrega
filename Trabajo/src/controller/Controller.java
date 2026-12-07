@@ -125,4 +125,9 @@ public class Controller {
      public ArrayList<Cultivo> importarCultivos(String nombFich) throws RepositoryException, BackupIOException{
         return modelo.importarCultivos(nombFich);
      }
+    //Calendario
+
+    public ArrayList<TareaCultivo> getTareas(LocalDate desde, LocalDate hasta, String bancal, TipoTarea type) throws RepositoryException{
+        return  modelo.getTarea(desde, hasta, bancal, type);
+    }
 }
