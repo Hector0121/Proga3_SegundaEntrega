@@ -17,10 +17,14 @@ import model.TareaCultivo;
 import model.TipoTarea;
 
 /** Vista interactiva por consola. Solo hace E/S: la lógica de negocio es del modelo. */
-public  abstract class InteractiveView extends BaseView {
+public  class InteractiveView extends BaseView {
 
     private final Scanner scanner = new Scanner(System.in);
-    
+    //Constructro para APP
+    private final boolean modoAscii;
+    public InteractiveView(boolean modoAscii){
+        this.modoAscii=modoAscii;
+    }
 
     // ---------------------------------------------------------------- BaseView
 
