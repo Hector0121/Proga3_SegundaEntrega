@@ -27,7 +27,7 @@ public  class JSONBackupIO implements IBackupIO {
     private Path ruta(String nombFich)throws BackupIOException{
         //Controlamos lo parametros(el nombr dl ficero)
         if(nombFich == null || nombFich.trim().isEmpty()){
-            throw new BackupIOException("No hay nombre para el fichero");
+            throw new BackupIOException("Debes indicar un nombre de fichero.");
         }
         return  Paths.get(System.getProperty("user.home"),nombFich.trim());
     }
@@ -41,7 +41,7 @@ public  class JSONBackupIO implements IBackupIO {
             String json =gson.toJson(cultivos);
             Files.write(ruta, json.getBytes(StandardCharsets.UTF_8));
         } catch (IOException e) {
-            throw new BackupIOException("No se puede abrir el fichero",e);
+            throw new BackupIOException("No se ha podido escribir el fichero de exportación.",e);
         }
     } 
 
@@ -51,7 +51,7 @@ public  class JSONBackupIO implements IBackupIO {
         Path ruta=ruta(nombFich);
         // Controlamos la ruta
         if(!Files.exists(ruta)){
-            throw new BackupIOException("No exixte el fchero");
+            throw new BackupIOException("El fichero indicado no existe en tu carpeta de usuario.");
         }
         //TRY-CATCH
         try {
@@ -59,11 +59,11 @@ public  class JSONBackupIO implements IBackupIO {
             String cont =Files.readString(ruta,StandardCharsets.UTF_8);
             Cultivo[] leidos=gson.fromJson(cont, Cultivo[].class);
             if(leidos==null){
-                throw new BackupIOException("El fichero esta vacio");
+                throw new BackupIOException("El fichero está vacío.");
             }
             return  new ArrayList<>(Arrays.asList(leidos));
         } catch (IOException | JsonParseException  | DateTimeException e) {
-            throw new BackupIOException(("No se puedo leer el fichro"));
+            throw new BackupIOException(("No se ha podido leer el fichero: el contenido no es un JSON válido de cultivos."));
         }
     }
 

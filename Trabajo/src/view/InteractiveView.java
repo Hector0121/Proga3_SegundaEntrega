@@ -470,7 +470,8 @@ public  class InteractiveView extends BaseView {
                     Tarea t=agenda.get(i).getTarea();
                     Cultivo c=agenda.get(i).getCultivo();
                     String estado= t.isAtrasada(hoy)? "ATRASADA": "PENDIENTE";
-                    System.out.println((i+1)+estado+t.getFecha()+t.getTipo()+c.getEspecie()+ "Bancal:"+c.getBancal() + "-"+t.getDescripcion());
+                    System.out.printf("%2d. %-9s | %s | %-8s | %s (bancal %s)%n",i + 1, estado, t.getFecha(), t.getTipo(), c.getEspecie(), c.getBancal());
+                    
                 }
                 int num;
                 do{

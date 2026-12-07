@@ -152,7 +152,7 @@ public class CalendarMenu {
         try {
             ArrayList<String> bancales =controller.getBancales();
             if(bancales.isEmpty()){
-                view.showErrorMessage("NO hay bancales todavia");
+                view.showErrorMessage("Todavía no hay bancales.");
                 return;
             }
             System.out.println("Bnacales existentes");

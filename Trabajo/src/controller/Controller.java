@@ -36,7 +36,7 @@ public class Controller {
                 vista.showMessage("No se han encontrado datos previos: parece la primera ejecución.");
             }
         } catch (RepositoryException e) {
-            vista.showErrorMessage("No se han podido cargar los datos: " + e.getMessage());
+            vista.showErrorMessage("No se han podido cargar los datos. " + e.getMessage());
         }
         vista.iniciar();
     }
@@ -47,7 +47,7 @@ public class Controller {
             modelo.guardarDatos();
             vista.showMessage("Datos guardados correctamente.");
         } catch (RepositoryException e) {
-            vista.showErrorMessage("No se han podido guardar los datos: " + e.getMessage());
+            vista.showErrorMessage("No se han podido guardar los datos. " + e.getMessage());
         }
         vista.finalizar();
     }

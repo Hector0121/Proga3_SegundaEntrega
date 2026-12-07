@@ -59,28 +59,28 @@ public class Model {
     private void validarCultivo(String especie, Familia familia, String bancal,
             LocalDate fechaSiembra, int diasHastaCosecha, int riegoCadaDias) throws HuertoException {
         if (!comprobarEspecie(especie)) {
-            throw new HuertoException("El nombre de la especie no es válido");
+            throw new HuertoException("El nombre de la especie no puede estar vacío.");
         }
         if (familia == null) {
-            throw new HuertoException("La familia no es válida");
+            throw new HuertoException("Debes elegir una familia válida.");
         }
         if (!comprobarBancal(bancal)) {
-            throw new HuertoException("El nombre del bancal no es válido");
+            throw new HuertoException("El nombre del bancal no puede estar vacío.");
         }
         if (fechaSiembra == null) {
-            throw new HuertoException("La fecha de siembra no es válida");
+            throw new HuertoException("La fecha de siembra no es válida.");
         }
         if (!comprobarDiasCosecha(diasHastaCosecha)) {
-            throw new HuertoException("Los días hasta la cosecha deben estar entre 1 y 730");
+            throw new HuertoException("Los días hasta la cosecha deben estar entre 1 y 730.");
         }
         if (!comprobarRiego(riegoCadaDias, diasHastaCosecha)) {
-            throw new HuertoException("El riego debe ser cada 1 a " + diasHastaCosecha + " días");
+            throw new HuertoException("El riego debe ser cada 1 a " + diasHastaCosecha + " días.");
         }
     }
 
     private void validarTarea(TipoTarea tipo, LocalDate fecha, String descripcion) throws HuertoException {
         if (tipo == null || fecha == null || descripcion == null || descripcion.trim().isEmpty()) {
-            throw new HuertoException("El tipo, la fecha y la descripción son obligatorios");
+            throw new HuertoException("El tipo, la fecha y la descripción son obligatorios.");
         }
     }
 
@@ -251,7 +251,7 @@ public class Model {
 
     private void comprobarPertenencia(Cultivo cultivo, Tarea tarea) throws HuertoException {
         if (!cultivo.getTareas().contains(tarea)) {
-            throw new HuertoException("La tarea no pertenece a este cultivo");
+            throw new HuertoException("La tarea no pertenece a este cultivo.");
         }
     }
 

@@ -1,13 +1,13 @@
 {
     "java.project.referencedLibraries": [
         "lib/**/*.jar",
+        "Trabajo/lib/consolecalendar-1.0.jar",
         "Trabajo/lib/gson-2.10.1.jar",
         "Trabajo/lib/jackson-annotations-2.15.3.jar",
         "Trabajo/lib/jackson-core-2.15.3.jar",
         "Trabajo/lib/jackson-databind-2.15.3.jar",
         "Trabajo/lib/jackson-dataformat-xml-2.15.3.jar",
         "Trabajo/lib/jackson-dataformat-xml-2.16.0-rc1.jar",
-        "Trabajo/lib/stax2-api-4.0.0.jar",
-        "Trabajo/lib/consolecalendar-1.0.jar"
+        "Trabajo/lib/stax2-api-4.0.0.jar"
     ]
 }

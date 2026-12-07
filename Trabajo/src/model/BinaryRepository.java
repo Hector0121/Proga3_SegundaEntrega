@@ -24,7 +24,7 @@ public class BinaryRepository implements IRepository {
             
             cult=(ArrayList <Cultivo>)obj.readObject();
         } catch (IOException  | ClassNotFoundException e) {
-            throw new RepositoryException("No se puede abrir el fichero .bin",e);
+            throw new RepositoryException("No se ha podido leer el fichero de datos germina.bin",e);
             // TODO: handle exception
         }
         
@@ -39,7 +39,7 @@ public class BinaryRepository implements IRepository {
             obj.writeObject(cult);
             
         } catch (IOException e) {
-            throw new RepositoryException("NO se puede guardar el fichero .bin",e);
+            throw new RepositoryException("No se ha podido guardar el fichero de datos germina.bin",e);
         }
     }
 
@@ -57,7 +57,7 @@ public class BinaryRepository implements IRepository {
         boolean borrado = cult.remove(cultivo);
 
         if(!borrado){
-            throw new RepositoryException("El cultio no existe, por lo tanto no se puede elimiar");
+            throw new RepositoryException("El cultivo no existe, por lo que no se puede eliminar.");
         }
 
         
@@ -79,7 +79,7 @@ public class BinaryRepository implements IRepository {
             }
         }
         if(pos==-1){
-            throw new RepositoryException("El cultivo no existe(no se puede modificar)");
+            throw new RepositoryException("El cultivo no existe, por lo que no se puede modificar.");
         }else{
             cult.set(pos, cultivo);
         }
