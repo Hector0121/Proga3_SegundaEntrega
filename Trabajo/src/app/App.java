@@ -4,7 +4,6 @@ import controlador.*;
 import model.*;
 import view.*;
 
-
 public class App {
     public static void main(String[] args) {
         boolean guardarCadaOperacion = false;   // por defecto: --save exit
